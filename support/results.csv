@@ -1,0 +1,26 @@
+Check,Case,Scenario,Expected,Observed,Result
+S01,INC01,Four exports match the fixed reference,True,True,PASS
+S02,INC01,Reporting dates,2,2,PASS
+S03,INC01,Rows and distinct visits,"(72, 36)","(72, 36)",PASS
+S04,INC01,"Even with confirmation, reject duplicate rows",Hold,Hold,PASS
+S05,INC01,Rollback restores data in disposable copy,True,True,PASS
+S06,INC01,Protected copy blocks second date,True,True,PASS
+S07,INC01,Protected copy requires human review,Await supervisor,Await supervisor,PASS
+S08,INC01,Hypothetical confirmation branch only,Ready for closure,Ready for closure,PASS
+S09,INC02,Brand totals fail to reveal swap,True,True,PASS
+S10,INC02,Queue sizes before and after,"(11, 11)","(11, 11)",PASS
+S11,INC02,Unexpectedly included,['V01'],['V01'],PASS
+S12,INC02,Unexpectedly omitted,['V02'],['V02'],PASS
+S13,INC02,Reject equal totals with different members,Hold,Hold,PASS
+S14,INC02,All four outputs restored,True,True,PASS
+S15,DQ01,Unmatched events kept separate,['V99'],['V99'],PASS
+S16,DQ01,Unconfirmed visit with a live post,"(0, 1, 'Review')","(0, 1, 'Review')",PASS
+S17,DQ01,Neither exception enters the queue,[],[],PASS
+S18,DQ01,Supervisor review population,4,4,PASS
+S19,SLA,Friday to Monday,2026-11-09 09:20:00,2026-11-09 09:20:00,PASS
+S20,SLA,Internal note and handover only,Pending,Pending,PASS
+S21,SLA,First public response on deadline,Met,Met,PASS
+S22,SLA,First public response one minute late,Missed,Missed,PASS
+S23,SLA,No reply after deadline,Overdue,Overdue,PASS
+S24,SLA,Weekend intake,2026-11-09 09:30:00,2026-11-09 09:30:00,PASS
+S25,SLA,Exactly at shift close,2026-11-06 17:00:00,2026-11-06 17:00:00,PASS

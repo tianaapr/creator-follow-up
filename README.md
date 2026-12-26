@@ -23,6 +23,10 @@ The [change assessment](docs/change.md) compares day five with day seven. Two ex
 
 The matrix maps T01–T28 to the SQLite tests, R01–R16 to the ordered lines of [rebuild evidence](evidence/refresh.txt) and C01–C18 to the [change checks](evidence/change.csv). U01–U06 are user rehearsal scripts, separate from the automated results.
 
+## Can a list of 11 still be wrong?
+
+Yes. In the [application support drill](support/README.md), two visits trade places while every brand total stays the same. Compare the queue by ID, practise the handover and check when to reopen a ticket. The [25 support checks](support/results.csv) are separate from the 62 BA checks.
+
 ## Explore the evidence
 
 - [Business requirements and workflow](docs/requirements.md) covers the decision rules, roles, proposed process and data controls.
@@ -45,6 +49,7 @@ python3 -B tests/refresh_test.py
 python3 -B tests/watch_test.py
 python3 -B tests/change.py
 python3 -B tests/trace.py
+python3 -B support/drill.py
 python3 -B refresh.py --date 2026-12-11
 ```
 

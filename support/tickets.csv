@@ -1,0 +1,5 @@
+Reference,Type,Priority,Symptom,Owner,Action,Status,Next evidence,Check
+INC01,Incident,High,72 rows for 36 visits,Reporting support,Hold export and rebuild with one cut-off,Technical recovery tested,Supervisor confirms cut-off and prior contact,S01-S08
+INC02,Incident,High,11 due but V01 replaced V02,Application support,Hold queue and compare visit IDs,Technical recovery tested,Operations verifies both visit dates and outreach,S09-S14
+DQ01,Data quality,Normal,V99 unmatched and V18 unconfirmed,Operations supervisor,Keep both out of queue,Pending verification,Visit evidence and correct source mapping,S15-S18
+PRB02,Problem,Normal,Power Query import error,Reporting support,Use fixed DAX sample for demonstration only,Open,Reproduce original import with sanitised diagnostics,See docs/support.md D02
