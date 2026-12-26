@@ -1,0 +1,440 @@
+{
+  "info": {
+    "name": "BCU | Booking calendar regression",
+    "description": "Local, fictional fixtures only. Run in order. The first and last requests restore the in-memory lab.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://127.0.0.1:4317",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "01 | Restore the original five exceptions",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/reset"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const r = pm.response.json();",
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"bookings matches\", () => pm.expect(r.bookings).to.eql(24));",
+              "pm.test(\"confirmed matches\", () => pm.expect(r.confirmed).to.eql(19));",
+              "pm.test(\"events matches\", () => pm.expect(r.events).to.eql(19));",
+              "pm.test(\"issues matches\", () => pm.expect(r.issues).to.eql([{\"id\": \"B003\", \"reason\": \"missing\"}, {\"id\": \"B005\", \"reason\": \"stale\"}, {\"id\": \"B011\", \"reason\": \"duplicate\"}, {\"id\": \"B014\", \"reason\": \"wrong_time\"}, {\"id\": \"B018\", \"reason\": \"missing\"}]));",
+              "pm.test(\"orphans matches\", () => pm.expect(r.orphans).to.eql(0));",
+              "pm.test(\"release matches\", () => pm.expect(r.release).to.eql(\"HOLD\"));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "02 | Equal totals obscure five defects",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/audit"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const r = pm.response.json();",
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"bookings matches\", () => pm.expect(r.bookings).to.eql(24));",
+              "pm.test(\"confirmed matches\", () => pm.expect(r.confirmed).to.eql(19));",
+              "pm.test(\"events matches\", () => pm.expect(r.events).to.eql(19));",
+              "pm.test(\"issues matches\", () => pm.expect(r.issues).to.eql([{\"id\": \"B003\", \"reason\": \"missing\"}, {\"id\": \"B005\", \"reason\": \"stale\"}, {\"id\": \"B011\", \"reason\": \"duplicate\"}, {\"id\": \"B014\", \"reason\": \"wrong_time\"}, {\"id\": \"B018\", \"reason\": \"missing\"}]));",
+              "pm.test(\"orphans matches\", () => pm.expect(r.orphans).to.eql(0));",
+              "pm.test(\"release matches\", () => pm.expect(r.release).to.eql(\"HOLD\"));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "03 | T01 | Recover first invoice",
+      "request": {
+        "method": "PUT",
+        "url": "{{baseUrl}}/bookings/B003/sync"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const r = pm.response.json();",
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"id matches\", () => pm.expect(r.id).to.eql(\"B003\"));",
+              "pm.test(\"status matches\", () => pm.expect(r.status).to.eql(\"confirmed\"));",
+              "pm.test(\"events matches\", () => pm.expect(r.events).to.eql([{\"event_id\": \"E003\", \"booking_id\": \"B003\", \"starts_at\": \"2027-02-01 10:00\"}]));",
+              "pm.test(\"changed matches\", () => pm.expect(r.changed).to.eql(true));",
+              "pm.test(\"issue matches\", () => pm.expect(r.issue).to.eql(null));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "04 | T07 | Recover second invoice",
+      "request": {
+        "method": "PUT",
+        "url": "{{baseUrl}}/bookings/B018/sync"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const r = pm.response.json();",
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"id matches\", () => pm.expect(r.id).to.eql(\"B018\"));",
+              "pm.test(\"status matches\", () => pm.expect(r.status).to.eql(\"confirmed\"));",
+              "pm.test(\"events matches\", () => pm.expect(r.events).to.eql([{\"event_id\": \"E018\", \"booking_id\": \"B018\", \"starts_at\": \"2027-02-05 12:00\"}]));",
+              "pm.test(\"changed matches\", () => pm.expect(r.changed).to.eql(true));",
+              "pm.test(\"issue matches\", () => pm.expect(r.issue).to.eql(null));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "05 | T02 | Preserve correct card booking",
+      "request": {
+        "method": "PUT",
+        "url": "{{baseUrl}}/bookings/B001/sync"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const r = pm.response.json();",
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"id matches\", () => pm.expect(r.id).to.eql(\"B001\"));",
+              "pm.test(\"status matches\", () => pm.expect(r.status).to.eql(\"confirmed\"));",
+              "pm.test(\"events matches\", () => pm.expect(r.events).to.eql([{\"event_id\": \"E001\", \"booking_id\": \"B001\", \"starts_at\": \"2027-02-01 10:00\"}]));",
+              "pm.test(\"changed matches\", () => pm.expect(r.changed).to.eql(false));",
+              "pm.test(\"issue matches\", () => pm.expect(r.issue).to.eql(null));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "06 | T03 | Clear cancelled booking",
+      "request": {
+        "method": "PUT",
+        "url": "{{baseUrl}}/bookings/B005/sync"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const r = pm.response.json();",
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"id matches\", () => pm.expect(r.id).to.eql(\"B005\"));",
+              "pm.test(\"status matches\", () => pm.expect(r.status).to.eql(\"cancelled\"));",
+              "pm.test(\"events matches\", () => pm.expect(r.events).to.eql([]));",
+              "pm.test(\"changed matches\", () => pm.expect(r.changed).to.eql(true));",
+              "pm.test(\"issue matches\", () => pm.expect(r.issue).to.eql(null));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "07 | T06 | Exclude pending hold",
+      "request": {
+        "method": "PUT",
+        "url": "{{baseUrl}}/bookings/B007/sync"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const r = pm.response.json();",
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"id matches\", () => pm.expect(r.id).to.eql(\"B007\"));",
+              "pm.test(\"status matches\", () => pm.expect(r.status).to.eql(\"pending\"));",
+              "pm.test(\"events matches\", () => pm.expect(r.events).to.eql([]));",
+              "pm.test(\"changed matches\", () => pm.expect(r.changed).to.eql(false));",
+              "pm.test(\"issue matches\", () => pm.expect(r.issue).to.eql(null));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "08 | T04 | Capture original time and identity",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/bookings/B014"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const r = pm.response.json();",
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"id matches\", () => pm.expect(r.id).to.eql(\"B014\"));",
+              "pm.test(\"status matches\", () => pm.expect(r.status).to.eql(\"confirmed\"));",
+              "pm.test(\"events matches\", () => pm.expect(r.events).to.eql([{\"event_id\": \"E014\", \"booking_id\": \"B014\", \"starts_at\": \"2027-02-01 12:00\"}]));",
+              "pm.test(\"changed matches\", () => pm.expect(r.changed).to.eql(false));",
+              "pm.test(\"issue matches\", () => pm.expect(r.issue).to.eql(\"wrong_time\"));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "09 | T04 | Move E014 in place",
+      "request": {
+        "method": "PUT",
+        "url": "{{baseUrl}}/bookings/B014/sync"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const r = pm.response.json();",
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"id matches\", () => pm.expect(r.id).to.eql(\"B014\"));",
+              "pm.test(\"status matches\", () => pm.expect(r.status).to.eql(\"confirmed\"));",
+              "pm.test(\"events matches\", () => pm.expect(r.events).to.eql([{\"event_id\": \"E014\", \"booking_id\": \"B014\", \"starts_at\": \"2027-02-04 12:00\"}]));",
+              "pm.test(\"changed matches\", () => pm.expect(r.changed).to.eql(true));",
+              "pm.test(\"issue matches\", () => pm.expect(r.issue).to.eql(null));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "10 | T05 | Inspect both event IDs",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/bookings/B011"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const r = pm.response.json();",
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"id matches\", () => pm.expect(r.id).to.eql(\"B011\"));",
+              "pm.test(\"status matches\", () => pm.expect(r.status).to.eql(\"confirmed\"));",
+              "pm.test(\"events matches\", () => pm.expect(r.events).to.eql([{\"event_id\": \"E011\", \"booking_id\": \"B011\", \"starts_at\": \"2027-02-03 10:00\"}, {\"event_id\": \"E111\", \"booking_id\": \"B011\", \"starts_at\": \"2027-02-03 10:00\"}]));",
+              "pm.test(\"changed matches\", () => pm.expect(r.changed).to.eql(false));",
+              "pm.test(\"issue matches\", () => pm.expect(r.issue).to.eql(\"duplicate\"));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "11 | T05 | Retain E011",
+      "request": {
+        "method": "PUT",
+        "url": "{{baseUrl}}/bookings/B011/sync"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const r = pm.response.json();",
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"id matches\", () => pm.expect(r.id).to.eql(\"B011\"));",
+              "pm.test(\"status matches\", () => pm.expect(r.status).to.eql(\"confirmed\"));",
+              "pm.test(\"events matches\", () => pm.expect(r.events).to.eql([{\"event_id\": \"E011\", \"booking_id\": \"B011\", \"starts_at\": \"2027-02-03 10:00\"}]));",
+              "pm.test(\"changed matches\", () => pm.expect(r.changed).to.eql(true));",
+              "pm.test(\"issue matches\", () => pm.expect(r.issue).to.eql(null));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "12 | T05 | Replay once",
+      "request": {
+        "method": "PUT",
+        "url": "{{baseUrl}}/bookings/B011/sync"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const r = pm.response.json();",
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"id matches\", () => pm.expect(r.id).to.eql(\"B011\"));",
+              "pm.test(\"status matches\", () => pm.expect(r.status).to.eql(\"confirmed\"));",
+              "pm.test(\"events matches\", () => pm.expect(r.events).to.eql([{\"event_id\": \"E011\", \"booking_id\": \"B011\", \"starts_at\": \"2027-02-03 10:00\"}]));",
+              "pm.test(\"changed matches\", () => pm.expect(r.changed).to.eql(false));",
+              "pm.test(\"issue matches\", () => pm.expect(r.issue).to.eql(null));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "13 | T05 | Replay twice",
+      "request": {
+        "method": "PUT",
+        "url": "{{baseUrl}}/bookings/B011/sync"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const r = pm.response.json();",
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"id matches\", () => pm.expect(r.id).to.eql(\"B011\"));",
+              "pm.test(\"status matches\", () => pm.expect(r.status).to.eql(\"confirmed\"));",
+              "pm.test(\"events matches\", () => pm.expect(r.events).to.eql([{\"event_id\": \"E011\", \"booking_id\": \"B011\", \"starts_at\": \"2027-02-03 10:00\"}]));",
+              "pm.test(\"changed matches\", () => pm.expect(r.changed).to.eql(false));",
+              "pm.test(\"issue matches\", () => pm.expect(r.issue).to.eql(null));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "14 | Reject unknown booking",
+      "request": {
+        "method": "PUT",
+        "url": "{{baseUrl}}/bookings/B999/sync"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const r = pm.response.json();",
+              "pm.test(\"HTTP 404\", () => pm.response.to.have.status(404));",
+              "pm.test(\"error matches\", () => pm.expect(r.error).to.eql(\"unknown_booking\"));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "15 | Reject malformed ID",
+      "request": {
+        "method": "PUT",
+        "url": "{{baseUrl}}/bookings/invalid/sync"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const r = pm.response.json();",
+              "pm.test(\"HTTP 400\", () => pm.response.to.have.status(400));",
+              "pm.test(\"error matches\", () => pm.expect(r.error).to.eql(\"invalid_path\"));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "16 | Reject incorrect verb",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/bookings/B001/sync"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const r = pm.response.json();",
+              "pm.test(\"HTTP 405\", () => pm.response.to.have.status(405));",
+              "pm.test(\"error matches\", () => pm.expect(r.error).to.eql(\"method_not_allowed\"));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "17 | No exceptions or orphans, release still held",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/audit"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const r = pm.response.json();",
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"bookings matches\", () => pm.expect(r.bookings).to.eql(24));",
+              "pm.test(\"confirmed matches\", () => pm.expect(r.confirmed).to.eql(19));",
+              "pm.test(\"events matches\", () => pm.expect(r.events).to.eql(19));",
+              "pm.test(\"issues matches\", () => pm.expect(r.issues).to.eql([]));",
+              "pm.test(\"orphans matches\", () => pm.expect(r.orphans).to.eql(0));",
+              "pm.test(\"release matches\", () => pm.expect(r.release).to.eql(\"HOLD\"));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "18 | Rollback and verify original evidence",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/reset"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const r = pm.response.json();",
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"bookings matches\", () => pm.expect(r.bookings).to.eql(24));",
+              "pm.test(\"confirmed matches\", () => pm.expect(r.confirmed).to.eql(19));",
+              "pm.test(\"events matches\", () => pm.expect(r.events).to.eql(19));",
+              "pm.test(\"issues matches\", () => pm.expect(r.issues).to.eql([{\"id\": \"B003\", \"reason\": \"missing\"}, {\"id\": \"B005\", \"reason\": \"stale\"}, {\"id\": \"B011\", \"reason\": \"duplicate\"}, {\"id\": \"B014\", \"reason\": \"wrong_time\"}, {\"id\": \"B018\", \"reason\": \"missing\"}]));",
+              "pm.test(\"orphans matches\", () => pm.expect(r.orphans).to.eql(0));",
+              "pm.test(\"release matches\", () => pm.expect(r.release).to.eql(\"HOLD\"));"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

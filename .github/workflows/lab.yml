@@ -1,0 +1,26 @@
+name: Booking API
+on:
+  push:
+    branches: [main]
+    paths: ['api/**', 'booking/**', 'dynamic/**', 'report/creator.sql', '.github/workflows/lab.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  rehearsal:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Reconcile every booking twice
+        run: node api/check.cjs
+      - name: Exercise the Postman collection on loopback
+        run: |
+          node api/server.cjs &
+          pid=$!
+          trap 'kill "$pid"' EXIT
+          curl --retry 5 --retry-connrefused --fail --silent http://127.0.0.1:4317/audit
+          npx --yes newman@6.2.1 run api/Booking.postman_collection.json --bail --reporters cli,json --reporter-json-export "$RUNNER_TEMP/run.json"
+          node -e "const s=require(process.env.RUNNER_TEMP+'/run.json').run.stats; if(s.requests.total!==18 || s.assertions.total!==100 || s.assertions.failed) process.exit(1)"
