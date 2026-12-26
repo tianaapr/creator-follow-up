@@ -26,4 +26,17 @@ node support/workplace/test-practice.cjs
 
 For Windows, read [the scope and observed results](windows.md) before using the optional PowerShell check. For interview practice, download the project ZIP, extract it, then open **support/workplace/practice.html** in a browser. The page runs offline. Use the timer, give a response out loud and select an answer. Nothing is recorded. Reload to clear the session.
 
+## Safari browser check · 27 December 2026
+
+I opened the local HTML file in Safari on macOS and ran all 12 cases. This was a scripted set of choices to test the page. The score is a test fixture.
+
+| Action | Observed result |
+|---|---|
+| Start the 45-second timer and leave the first case unanswered | The timer reached **Time up · retry**. The score and progress stayed at zero. Retry started at 45 seconds. |
+| Select A for J05 and C for L01, then choose the correct answer for every other case | After each choice the answers locked. The score changed only for correct choices. |
+| Select **See results** | Progress reached 12. The score was 10/12. The retry list contained only J05 and L01. |
+| Select **Start again** | J05 returned with zero correct, empty progress and a fresh timer. |
+
+The first case and the summary fitted a narrow Safari window. I also checked the first case in a wide desktop window. These checks used a resized Mac window, not a physical phone.
+
 [Booking project and release decision](../../booking/README.md) · [Reporting incident and SLA exercise](../README.md)
