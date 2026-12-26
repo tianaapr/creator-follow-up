@@ -26,3 +26,16 @@ jobs:
           node -e "const s=require(process.env.RUNNER_TEMP+'/run.json').run.stats; if(s.requests.total!==18 || s.assertions.total!==100 || s.assertions.failed) process.exit(1)"
       - name: Validate SQL feed and report references
         run: python3 -B dynamic/test.py
+  power-query:
+    runs-on: windows-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Execute the M partition against both local CSVs and roll back
+        shell: pwsh
+        run: |
+          nuget install Microsoft.PowerQuery.SdkTools -Version 2.160.2 -ExcludeVersion -OutputDirectory "$env:RUNNER_TEMP/sdk" -Source https://api.nuget.org/v3/index.json -NonInteractive
+          if ($LASTEXITCODE) { throw 'SDK installation failed' }
+          ./dynamic/check-query.ps1 -PQTest "$env:RUNNER_TEMP/sdk/Microsoft.PowerQuery.SdkTools/tools/PQTest.exe"
