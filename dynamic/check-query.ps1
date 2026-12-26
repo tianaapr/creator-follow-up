@@ -22,7 +22,7 @@ Move-Item "$lab/CreatorLab.zip" "$lab/CreatorLab.mez"
 $query = "$lab/Check.query.pq"
 $extension = "$lab/CreatorLab.mez"
 'CreatorLab.Contents()' | Set-Content $query -Encoding utf8
-& $PQTest set-credential -e $extension -q $query --authenticationKind Anonymous
+& $PQTest credential-template -e $extension -q $query -ak Anonymous | & $PQTest set-credential -e $extension -q $query
 if ($LASTEXITCODE) { throw 'Anonymous test source setup failed' }
 foreach ($day in 10,11,10) {
     & "$PSScriptRoot/Day$day.cmd"
