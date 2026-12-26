@@ -2,7 +2,7 @@
 
 **27 December 2026 · Analysis exercise complete · Operational change open**
 
-The analysis produced a reconciled snapshot, a defect map, seven acceptance cases, and a proposed two-week pilot. The exercise used fictional records. No sprint was started and no calendar was changed in production.
+The analysis produced a reconciled snapshot, a defect map, seven acceptance cases, and a proposed two-week pilot. The exercise used fictional records. This analysis preceded the [practice sprint](08-sprint.md). No production calendar changed.
 
 | Item | Initial | Rehearsal | Residual work |
 |---|---|---|---|

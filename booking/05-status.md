@@ -10,7 +10,7 @@ Please nominate a staging owner and a venue witness by 11 January. Keep availabi
 
 | Measure | This week | Meaning |
 |---|---|---|
-| Scope | Four stories, four bugs and QA-01 in the practice backlog | Sprint 1 has not started |
+| Scope | Four stories, four bugs and QA-01 in the practice backlog | At planning, Sprint 1 had not started. See the [later review](08-sprint.md) |
 | Data | 19 confirmed bookings and 19 events | Five booking-level exceptions despite equal totals |
 | Snapshot acceptance | 2/7 initially and 7/7 in the corrected copy | No external acceptance or live fix |
 | Schedule | W3 depends on isolated staging | W5 cannot start on a snapshot alone |

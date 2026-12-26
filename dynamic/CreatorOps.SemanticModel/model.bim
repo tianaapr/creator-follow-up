@@ -1,0 +1,160 @@
+{
+  "compatibilityLevel": 1600,
+  "model": {
+    "culture": "en-AU",
+    "defaultPowerBIDataSourceVersion": "powerBI_V3",
+    "tables": [
+      {
+        "name": "Visits",
+        "columns": [
+          {
+            "name": "Visit",
+            "dataType": "string",
+            "sourceColumn": "Visit",
+            "summarizeBy": "none",
+            "lineageTag": "a0cb1ff6-daee-5d4b-a07a-a9865d678968"
+          },
+          {
+            "name": "Brand",
+            "dataType": "string",
+            "sourceColumn": "Brand",
+            "summarizeBy": "none",
+            "lineageTag": "22389841-d12c-586a-aacd-3f4e97622064"
+          },
+          {
+            "name": "Visit date",
+            "dataType": "string",
+            "sourceColumn": "Visit date",
+            "summarizeBy": "none",
+            "lineageTag": "73fd4e07-8c20-512f-8e6c-5bc9abd09cb5"
+          },
+          {
+            "name": "Confirmed",
+            "dataType": "int64",
+            "sourceColumn": "Confirmed",
+            "summarizeBy": "none",
+            "lineageTag": "5b2eed5c-27de-57bb-a254-b779f864ded8"
+          },
+          {
+            "name": "Published",
+            "dataType": "int64",
+            "sourceColumn": "Published",
+            "summarizeBy": "none",
+            "lineageTag": "d7f235b0-f599-5f91-b14b-b8c0479bc273"
+          },
+          {
+            "name": "Days",
+            "dataType": "int64",
+            "sourceColumn": "Days",
+            "summarizeBy": "none",
+            "lineageTag": "86f14577-798c-5d0f-b2b8-0b036963a4ad"
+          },
+          {
+            "name": "SQL result",
+            "dataType": "string",
+            "sourceColumn": "SQL result",
+            "summarizeBy": "none",
+            "lineageTag": "18a5ffc2-5004-56d0-b3c5-b43fc3795e58"
+          },
+          {
+            "name": "As of",
+            "dataType": "string",
+            "sourceColumn": "As of",
+            "summarizeBy": "none",
+            "lineageTag": "4b891a19-ad98-416f-a8d2-3c018e115c3b"
+          },
+          {
+            "type": "calculated",
+            "name": "Decision",
+            "dataType": "string",
+            "expression": "SWITCH ( TRUE(),\n    Visits[Confirmed] = 0 || ISBLANK ( Visits[Days] ) || Visits[Days] < 0, \"Review\",\n    Visits[Published] = 1, \"Complete\",\n    Visits[Days] >= 7, \"Follow up\",\n    \"Wait\"\n)",
+            "summarizeBy": "none",
+            "lineageTag": "373f450b-2395-534f-b7ca-c5c1fd1ab964"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Visits",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Raw = Csv.Document(File.Contents(\"C:\\Users\\Public\\Documents\\CreatorOpsLab\\visits.csv\"), [Delimiter=\",\", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),",
+                "    Headers = Table.PromoteHeaders(Raw, [PromoteAllScalars=true]),",
+                "    Clean = Table.ReplaceValue(Headers, \"\", null, Replacer.ReplaceValue, {\"Days\", \"Visit date\"}),",
+                "    Typed = Table.TransformColumnTypes(Clean, {{\"Visit\", type text}, {\"Brand\", type text}, {\"Visit date\", type text}, {\"Confirmed\", Int64.Type}, {\"Published\", Int64.Type}, {\"Days\", Int64.Type}, {\"SQL result\", type text}, {\"As of\", type text}}, \"en-AU\"),",
+                "    Rows = Table.Buffer(Typed),",
+                "    Invalid = Table.SelectRows(Rows, each [Visit] = null or [Visit] = \"\" or [Brand] = null or [Brand] = \"\" or not List.Contains({0,1}, [Confirmed]) or not List.Contains({0,1}, [Published]) or not List.Contains({\"Review\",\"Wait\",\"Follow up\",\"Complete\"}, [SQL result]) or [As of] = null or [As of] = \"\"),",
+                "    Output = if Table.IsEmpty(Rows) or not Table.IsEmpty(Invalid) or List.Count(List.Distinct(Rows[Visit])) <> Table.RowCount(Rows) or List.Count(List.Distinct(Rows[As of])) <> 1 then error \"Check visit IDs, fields and reporting date\" else Rows",
+                "in",
+                "    Output"
+              ]
+            }
+          }
+        ],
+        "measures": [
+          {
+            "name": "Total visits",
+            "expression": "COUNTROWS ( Visits )",
+            "formatString": "0",
+            "lineageTag": "9ff0211d-5f88-5794-a92d-4b33f8fd1811"
+          },
+          {
+            "name": "Due now",
+            "expression": "COALESCE ( CALCULATE ( [Total visits], KEEPFILTERS ( Visits[Decision] = \"Follow up\" ) ), 0 )",
+            "formatString": "0",
+            "lineageTag": "72e927a8-a87c-5529-ae1c-87ae73db95e3"
+          },
+          {
+            "name": "Completed",
+            "expression": "COALESCE ( CALCULATE ( [Total visits], KEEPFILTERS ( Visits[Decision] = \"Complete\" ) ), 0 )",
+            "formatString": "0",
+            "lineageTag": "cad89bee-dcbf-5a6a-8444-140c6bca9060"
+          },
+          {
+            "name": "To review",
+            "expression": "COALESCE ( CALCULATE ( [Total visits], KEEPFILTERS ( Visits[Decision] = \"Review\" ) ), 0 )",
+            "formatString": "0",
+            "lineageTag": "57affdc4-715b-5453-a596-de6b44ea8f03"
+          },
+          {
+            "name": "Completion rate",
+            "expression": "DIVIDE ( [Completed], [Total visits] )",
+            "formatString": "0.0%",
+            "lineageTag": "6167c4e3-0f38-5b1f-9057-9cb7ceff360d"
+          },
+          {
+            "name": "SQL differences",
+            "expression": "COALESCE ( COUNTROWS ( FILTER ( Visits, Visits[Decision] <> Visits[SQL result] ) ), 0 )",
+            "formatString": "0",
+            "lineageTag": "33355ceb-630e-5195-b342-dd8f19b859f3"
+          },
+          {
+            "name": "Report date",
+            "expression": "SELECTEDVALUE ( Visits[As of], \"Check dates\" )",
+            "lineageTag": "49fc69c0-eb10-4e3d-ab67-fc1ede4d67df"
+          }
+        ],
+        "lineageTag": "51569522-d5ba-538a-b393-778f8e07fdc3",
+        "annotations": [
+          {
+            "name": "PBI_ResultType",
+            "value": "Table"
+          }
+        ]
+      }
+    ],
+    "sourceQueryCulture": "en-AU",
+    "dataAccessOptions": {
+      "legacyRedirects": true,
+      "returnErrorValuesAsNull": false
+    },
+    "cultures": [
+      {
+        "name": "en-AU"
+      }
+    ]
+  },
+  "name": "CreatorDynamic"
+}

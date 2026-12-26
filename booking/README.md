@@ -4,7 +4,7 @@
 
 Nineteen confirmed bookings and nineteen calendar entries look reassuring. Two missing invoice bookings, a stale cancellation and an extra copy cancel out in the totals. Another booking sits in the wrong time slot. A coordinator who trusts the count risks offering a reserved room twice.
 
-This AI-assisted exercise uses fictional February bookings. I checked the records by ID, linked the five exceptions to four defects and separated the decision to finish the analysis from the decision to release the integration. The Jira practice sprint remains unstarted.
+This AI-assisted exercise uses fictional February bookings. I checked the records by ID, linked the five exceptions to four defects and separated the decision to finish the analysis from the decision to release the integration. The [Jira practice sprint](08-sprint.md) closed with five completed items and four defects returned to the backlog.
 
 | What would you bring to the meeting? | Where to look |
 |---|---|

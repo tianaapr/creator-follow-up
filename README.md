@@ -4,6 +4,13 @@
 
 Which creator visits need a reminder, and which records need investigation first? This personal, AI-assisted project uses fictional data for six brands. No messages are sent. It is separate from employment.
 
+## Reproduce the latest exercises
+
+- [Refreshable Power BI](dynamic/README.md) uses a local CSV feed. Compare two reporting dates without rebuilding the project. The original fixed report remains available.
+- [Jira Sprint 1](booking/08-sprint.md) closed with five items done and four bugs returned to the backlog. The release remains on hold.
+- [Postman and Newman](api/README.md) tested 18 requests and 100 assertions against a fictional calendar. See the linked workflow run in the collection guide.
+- [Windows 11 checks](support/workplace/windows.md) found one active IPv4 default route. The current user had zero built-in VPN profiles and zero connected profiles. No tunnel was tested.
+
 ## Related venue operations exercises
 
 | Role | Decision to practise | Evidence |
@@ -61,4 +68,4 @@ python3 -B support/drill.py
 python3 -B refresh.py --date 2026-12-11
 ```
 
-The optional local watcher builds a fresh Power BI project when the fictional SQL file changes. Open the new project to use it. The published example stays fixed. There is no production database connection, scheduled cloud refresh or automatic contact.
+The optional local watcher builds a fresh Power BI project when the fictional SQL file changes. Open the new project to use it. The original example in report/ stays fixed. There is no production database connection, scheduled cloud refresh or automatic contact.

@@ -1,4 +1,4 @@
-name: Booking API
+name: Booking API and Power BI feed
 on:
   push:
     branches: [main]
@@ -24,3 +24,5 @@ jobs:
           curl --retry 5 --retry-connrefused --fail --silent http://127.0.0.1:4317/audit
           npx --yes newman@6.2.1 run api/Booking.postman_collection.json --bail --reporters cli,json --reporter-json-export "$RUNNER_TEMP/run.json"
           node -e "const s=require(process.env.RUNNER_TEMP+'/run.json').run.stats; if(s.requests.total!==18 || s.assertions.total!==100 || s.assertions.failed) process.exit(1)"
+      - name: Validate SQL feed and report references
+        run: python3 -B dynamic/test.py

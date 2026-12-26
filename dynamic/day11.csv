@@ -1,0 +1,37 @@
+Visit,Brand,Visit date,Confirmed,Published,Days,SQL result,As of
+V01,Cedar,2026-12-04,1,0,7,Follow up,2026-12-11
+V02,Cedar,2026-12-03,1,0,8,Follow up,2026-12-11
+V03,Cedar,2026-12-02,1,0,9,Follow up,2026-12-11
+V04,Cedar,2026-12-03,1,1,8,Complete,2026-12-11
+V05,Cedar,2026-12-03,0,0,8,Review,2026-12-11
+V06,Cedar,2026-11-29,1,1,12,Complete,2026-12-11
+V07,Harbour,2026-11-24,1,0,17,Follow up,2026-12-11
+V08,Harbour,2026-12-01,1,0,10,Follow up,2026-12-11
+V09,Harbour,2026-12-06,1,0,5,Wait,2026-12-11
+V10,Harbour,,1,0,,Review,2026-12-11
+V11,Harbour,2026-12-04,1,1,7,Complete,2026-12-11
+V12,Harbour,2026-12-02,1,1,9,Complete,2026-12-11
+V13,Juniper,2026-12-06,1,0,5,Wait,2026-12-11
+V14,Juniper,2026-12-09,1,1,2,Complete,2026-12-11
+V15,Juniper,2026-12-03,1,1,8,Complete,2026-12-11
+V16,Juniper,2026-12-05,1,1,6,Complete,2026-12-11
+V17,Juniper,2026-11-26,1,1,15,Complete,2026-12-11
+V18,Juniper,2026-12-02,0,1,9,Review,2026-12-11
+V19,Kite,2026-12-02,1,0,9,Follow up,2026-12-11
+V20,Kite,2026-11-28,1,1,13,Complete,2026-12-11
+V21,Kite,2026-12-10,1,0,1,Wait,2026-12-11
+V22,Kite,2026-11-27,1,0,14,Follow up,2026-12-11
+V23,Kite,2026-12-03,1,0,8,Follow up,2026-12-11
+V24,Kite,2026-12-03,1,0,8,Follow up,2026-12-11
+V25,Marlow,2026-12-03,1,1,8,Complete,2026-12-11
+V26,Marlow,2026-11-23,1,1,18,Complete,2026-12-11
+V27,Marlow,2026-12-09,0,0,2,Review,2026-12-11
+V28,Marlow,2026-12-07,1,0,4,Wait,2026-12-11
+V29,Marlow,2026-12-04,1,0,7,Follow up,2026-12-11
+V30,Marlow,2026-12-03,1,1,8,Complete,2026-12-11
+V31,Vale,2026-12-01,1,0,10,Follow up,2026-12-11
+V32,Vale,2026-11-30,1,1,11,Complete,2026-12-11
+V33,Vale,2026-12-03,1,1,8,Complete,2026-12-11
+V34,Vale,2026-12-06,1,0,5,Wait,2026-12-11
+V35,Vale,2026-12-09,1,1,2,Complete,2026-12-11
+V36,Vale,2026-11-19,1,0,22,Follow up,2026-12-11
