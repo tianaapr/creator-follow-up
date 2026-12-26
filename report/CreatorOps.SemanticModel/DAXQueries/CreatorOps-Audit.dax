@@ -1,0 +1,108 @@
+// CreatorOps | 10 Dec 2026 | fictional records
+// Open CreatorLocal.pbip, refresh and run this entire script in DAX query view.
+// The first result is the verdict. The next shows the six brand totals.
+// The final two show missing and unexpected visit decisions. Both should be empty.
+// The expected values are fixed outputs from creator.sql for this snapshot.
+DEFINE
+    VAR ExpectedVisits =
+        DATATABLE (
+            "ID", STRING, "Business", STRING, "Outcome", STRING,
+            {
+        { "V01", "Cedar", "Wait" },
+        { "V02", "Cedar", "Follow up" },
+        { "V03", "Cedar", "Follow up" },
+        { "V04", "Cedar", "Complete" },
+        { "V05", "Cedar", "Review" },
+        { "V06", "Cedar", "Complete" },
+        { "V07", "Harbour", "Follow up" },
+        { "V08", "Harbour", "Follow up" },
+        { "V09", "Harbour", "Wait" },
+        { "V10", "Harbour", "Review" },
+        { "V11", "Harbour", "Complete" },
+        { "V12", "Harbour", "Follow up" },
+        { "V13", "Juniper", "Wait" },
+        { "V14", "Juniper", "Complete" },
+        { "V15", "Juniper", "Complete" },
+        { "V16", "Juniper", "Complete" },
+        { "V17", "Juniper", "Complete" },
+        { "V18", "Juniper", "Review" },
+        { "V19", "Kite", "Follow up" },
+        { "V20", "Kite", "Complete" },
+        { "V21", "Kite", "Wait" },
+        { "V22", "Kite", "Follow up" },
+        { "V23", "Kite", "Follow up" },
+        { "V24", "Kite", "Follow up" },
+        { "V25", "Marlow", "Complete" },
+        { "V26", "Marlow", "Complete" },
+        { "V27", "Marlow", "Review" },
+        { "V28", "Marlow", "Wait" },
+        { "V29", "Marlow", "Wait" },
+        { "V30", "Marlow", "Complete" },
+        { "V31", "Vale", "Follow up" },
+        { "V32", "Vale", "Complete" },
+        { "V33", "Vale", "Complete" },
+        { "V34", "Vale", "Wait" },
+        { "V35", "Vale", "Complete" },
+        { "V36", "Vale", "Follow up" }
+            }
+        )
+    VAR ActualVisits =
+        SELECTCOLUMNS (
+            Visits,
+            "ID", Visits[Visit],
+            "Business", Visits[Brand],
+            "Outcome", Visits[Decision]
+        )
+    VAR MissingVisits = EXCEPT ( ExpectedVisits, ActualVisits )
+    VAR ExtraVisits = EXCEPT ( ActualVisits, ExpectedVisits )
+    VAR ExpectedBrands =
+        DATATABLE (
+            "Business", STRING, "N", INTEGER, "Due", INTEGER,
+            "Done", INTEGER, "Waiting", INTEGER, "Review", INTEGER,
+            {
+        { "Kite", 6, 4, 1, 1, 0 },
+        { "Harbour", 6, 3, 1, 1, 1 },
+        { "Cedar", 6, 2, 2, 1, 1 },
+        { "Vale", 6, 2, 3, 1, 0 },
+        { "Juniper", 6, 0, 4, 1, 1 },
+        { "Marlow", 6, 0, 3, 2, 1 }
+            }
+        )
+    VAR ActualBrands =
+        SELECTCOLUMNS (
+            ADDCOLUMNS (
+                VALUES ( Brands[Brand] ),
+                "@N", [Total visits],
+                "@Due", [Due now],
+                "@Done", [Completed],
+                "@Wait", COALESCE ( CALCULATE ( COUNTROWS ( Visits ), Visits[Decision] = "Wait" ), 0 ),
+                "@Review", [To review]
+            ),
+            "Business", Brands[Brand], "N", [@N], "Due", [@Due],
+            "Done", [@Done], "Waiting", [@Wait], "Review", [@Review]
+        )
+    VAR BrandErrors =
+        COALESCE ( COUNTROWS ( EXCEPT ( ExpectedBrands, ActualBrands ) ), 0 )
+        + COALESCE ( COUNTROWS ( EXCEPT ( ActualBrands, ExpectedBrands ) ), 0 )
+    VAR MissingCount = COALESCE ( COUNTROWS ( MissingVisits ), 0 )
+    VAR ExtraCount = COALESCE ( COUNTROWS ( ExtraVisits ), 0 )
+    VAR IsMatch =
+        [Total visits] == 36 && DISTINCTCOUNT ( Visits[Visit] ) == 36
+        && COUNTROWS ( Brands ) == 6 && [Due now] == 11 && [Completed] == 14
+        && [To review] == 4 && [SQL differences] == 0
+        && ABS ( [Completion rate] - DIVIDE ( 14, 36 ) ) < 0.0000001
+        && MissingCount == 0 && ExtraCount == 0 && BrandErrors == 0
+EVALUATE
+    ROW (
+        "Result", IF ( ISBLANK ( [Total visits] ) || [Total visits] == 0, "REFRESH FIRST", IF ( IsMatch, "PASS", "CHECK" ) ),
+        "Visits counted", [Total visits], "Due", [Due now], "Done", [Completed],
+        "Review", [To review], "Rate", FORMAT ( [Completion rate], "0.0%" ),
+        "SQL differences found", [SQL differences], "Missing rows", MissingCount,
+        "Unexpected rows", ExtraCount, "Brand rows differing", BrandErrors
+    )
+EVALUATE ActualBrands
+ORDER BY [Due] DESC, [Business] ASC
+EVALUATE MissingVisits
+ORDER BY [ID]
+EVALUATE ExtraVisits
+ORDER BY [ID]

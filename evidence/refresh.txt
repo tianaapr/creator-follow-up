@@ -1,0 +1,16 @@
+PASS 2026-12-10 totals
+PASS 2026-12-10 Power BI rows vs SQLite export
+PASS 2026-12-10 audit query constants
+PASS 2026-12-10 nine visuals
+PASS 2026-12-10 dated project
+PASS four baseline files
+PASS exact baseline table definitions
+PASS 2026-12-11 totals
+PASS 2026-12-11 Power BI rows vs SQLite export
+PASS 2026-12-11 audit query constants
+PASS 2026-12-11 nine visuals
+PASS 2026-12-11 dated project
+PASS changed queue
+PASS existing run protected
+PASS source untouched
+PASS auto rebuild after SQL edit, invalid input held, previous project preserved

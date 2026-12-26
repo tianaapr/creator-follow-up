@@ -1,0 +1,6 @@
+visit_id,visit_date,confirmed,published,as_of,expected
+V01,2026-12-04,1,0,2026-12-10,Wait
+V02,2026-12-03,1,0,2026-12-10,Follow up
+V03,2026-12-02,1,0,2026-12-10,Follow up
+V04,2026-12-03,1,1,2026-12-10,Complete
+V05,2026-12-03,0,0,2026-12-10,Review

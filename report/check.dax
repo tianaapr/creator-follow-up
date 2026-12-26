@@ -1,0 +1,10 @@
+EVALUATE
+SUMMARIZECOLUMNS (
+    Brands[Brand],
+    "Visits", [Total visits],
+    "Due", [Due now],
+    "Complete", [Completed],
+    "Review", [To review],
+    "Mismatches", [SQL differences]
+)
+ORDER BY [Due] DESC, Brands[Brand] ASC

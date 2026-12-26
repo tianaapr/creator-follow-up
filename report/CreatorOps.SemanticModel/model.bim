@@ -1,0 +1,180 @@
+{
+  "compatibilityLevel": 1600,
+  "model": {
+    "culture": "en-AU",
+    "defaultPowerBIDataSourceVersion": "powerBI_V3",
+    "tables": [
+      {
+        "name": "Brands",
+        "columns": [
+          {
+            "name": "Brand",
+            "dataType": "string",
+            "sourceColumn": "[Brand]",
+            "summarizeBy": "none",
+            "lineageTag": "e0d4e69d-ce0f-53a4-b843-d9098bf03c50",
+            "type": "calculatedTableColumn",
+            "isNameInferred": true
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Brands",
+            "mode": "import",
+            "source": {
+              "type": "calculated",
+              "expression": "DATATABLE ( \"Brand\", STRING, {\n{ \"Kite\" },\n{ \"Harbour\" },\n{ \"Cedar\" },\n{ \"Vale\" },\n{ \"Juniper\" },\n{ \"Marlow\" }\n} )"
+            }
+          }
+        ],
+        "lineageTag": "a26ff18d-964b-57be-88be-47f760453e4c"
+      },
+      {
+        "name": "Visits",
+        "columns": [
+          {
+            "name": "Visit",
+            "dataType": "string",
+            "sourceColumn": "[Visit]",
+            "summarizeBy": "none",
+            "lineageTag": "a0cb1ff6-daee-5d4b-a07a-a9865d678968",
+            "type": "calculatedTableColumn",
+            "isNameInferred": true
+          },
+          {
+            "name": "Brand",
+            "dataType": "string",
+            "sourceColumn": "[Brand]",
+            "summarizeBy": "none",
+            "lineageTag": "22389841-d12c-586a-aacd-3f4e97622064",
+            "type": "calculatedTableColumn",
+            "isNameInferred": true
+          },
+          {
+            "name": "Visit date",
+            "dataType": "string",
+            "sourceColumn": "[Visit date]",
+            "summarizeBy": "none",
+            "lineageTag": "73fd4e07-8c20-512f-8e6c-5bc9abd09cb5",
+            "type": "calculatedTableColumn",
+            "isNameInferred": true
+          },
+          {
+            "name": "Confirmed",
+            "dataType": "int64",
+            "sourceColumn": "[Confirmed]",
+            "summarizeBy": "none",
+            "lineageTag": "5b2eed5c-27de-57bb-a254-b779f864ded8",
+            "type": "calculatedTableColumn",
+            "isNameInferred": true
+          },
+          {
+            "name": "Published",
+            "dataType": "int64",
+            "sourceColumn": "[Published]",
+            "summarizeBy": "none",
+            "lineageTag": "d7f235b0-f599-5f91-b14b-b8c0479bc273",
+            "type": "calculatedTableColumn",
+            "isNameInferred": true
+          },
+          {
+            "name": "Days",
+            "dataType": "int64",
+            "sourceColumn": "[Days]",
+            "summarizeBy": "none",
+            "lineageTag": "86f14577-798c-5d0f-b2b8-0b036963a4ad",
+            "type": "calculatedTableColumn",
+            "isNameInferred": true
+          },
+          {
+            "name": "SQL result",
+            "dataType": "string",
+            "sourceColumn": "[SQL result]",
+            "summarizeBy": "none",
+            "lineageTag": "18a5ffc2-5004-56d0-b3c5-b43fc3795e58",
+            "type": "calculatedTableColumn",
+            "isNameInferred": true
+          },
+          {
+            "type": "calculated",
+            "name": "Decision",
+            "dataType": "string",
+            "expression": "SWITCH ( TRUE(),\n    Visits[Confirmed] = 0 || ISBLANK ( Visits[Days] ) || Visits[Days] < 0, \"Review\",\n    Visits[Published] = 1, \"Complete\",\n    Visits[Days] >= 7, \"Follow up\",\n    \"Wait\"\n)",
+            "summarizeBy": "none",
+            "lineageTag": "373f450b-2395-534f-b7ca-c5c1fd1ab964"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Visits",
+            "mode": "import",
+            "source": {
+              "type": "calculated",
+              "expression": "DATATABLE ( \"Visit\", STRING, \"Brand\", STRING, \"Visit date\", STRING, \"Confirmed\", INTEGER, \"Published\", INTEGER, \"Days\", INTEGER, \"SQL result\", STRING, {\n{ \"V01\", \"Cedar\", \"2026-12-04\", 1, 0, 6, \"Wait\" },\n{ \"V02\", \"Cedar\", \"2026-12-03\", 1, 0, 7, \"Follow up\" },\n{ \"V03\", \"Cedar\", \"2026-12-02\", 1, 0, 8, \"Follow up\" },\n{ \"V04\", \"Cedar\", \"2026-12-03\", 1, 1, 7, \"Complete\" },\n{ \"V05\", \"Cedar\", \"2026-12-03\", 0, 0, 7, \"Review\" },\n{ \"V06\", \"Cedar\", \"2026-11-29\", 1, 1, 11, \"Complete\" },\n{ \"V07\", \"Harbour\", \"2026-11-24\", 1, 0, 16, \"Follow up\" },\n{ \"V08\", \"Harbour\", \"2026-12-01\", 1, 0, 9, \"Follow up\" },\n{ \"V09\", \"Harbour\", \"2026-12-06\", 1, 0, 4, \"Wait\" },\n{ \"V10\", \"Harbour\", BLANK(), 1, 0, BLANK(), \"Review\" },\n{ \"V11\", \"Harbour\", \"2026-12-04\", 1, 1, 6, \"Complete\" },\n{ \"V12\", \"Harbour\", \"2026-12-02\", 1, 0, 8, \"Follow up\" },\n{ \"V13\", \"Juniper\", \"2026-12-06\", 1, 0, 4, \"Wait\" },\n{ \"V14\", \"Juniper\", \"2026-12-09\", 1, 1, 1, \"Complete\" },\n{ \"V15\", \"Juniper\", \"2026-12-03\", 1, 1, 7, \"Complete\" },\n{ \"V16\", \"Juniper\", \"2026-12-05\", 1, 1, 5, \"Complete\" },\n{ \"V17\", \"Juniper\", \"2026-11-26\", 1, 1, 14, \"Complete\" },\n{ \"V18\", \"Juniper\", \"2026-12-02\", 0, 1, 8, \"Review\" },\n{ \"V19\", \"Kite\", \"2026-12-02\", 1, 0, 8, \"Follow up\" },\n{ \"V20\", \"Kite\", \"2026-11-28\", 1, 1, 12, \"Complete\" },\n{ \"V21\", \"Kite\", \"2026-12-10\", 1, 0, 0, \"Wait\" },\n{ \"V22\", \"Kite\", \"2026-11-27\", 1, 0, 13, \"Follow up\" },\n{ \"V23\", \"Kite\", \"2026-12-03\", 1, 0, 7, \"Follow up\" },\n{ \"V24\", \"Kite\", \"2026-12-03\", 1, 0, 7, \"Follow up\" },\n{ \"V25\", \"Marlow\", \"2026-12-03\", 1, 1, 7, \"Complete\" },\n{ \"V26\", \"Marlow\", \"2026-11-23\", 1, 1, 17, \"Complete\" },\n{ \"V27\", \"Marlow\", \"2026-12-09\", 0, 0, 1, \"Review\" },\n{ \"V28\", \"Marlow\", \"2026-12-07\", 1, 0, 3, \"Wait\" },\n{ \"V29\", \"Marlow\", \"2026-12-04\", 1, 0, 6, \"Wait\" },\n{ \"V30\", \"Marlow\", \"2026-12-03\", 1, 1, 7, \"Complete\" },\n{ \"V31\", \"Vale\", \"2026-12-01\", 1, 0, 9, \"Follow up\" },\n{ \"V32\", \"Vale\", \"2026-11-30\", 1, 1, 10, \"Complete\" },\n{ \"V33\", \"Vale\", \"2026-12-03\", 1, 1, 7, \"Complete\" },\n{ \"V34\", \"Vale\", \"2026-12-06\", 1, 0, 4, \"Wait\" },\n{ \"V35\", \"Vale\", \"2026-12-09\", 1, 1, 1, \"Complete\" },\n{ \"V36\", \"Vale\", \"2026-11-19\", 1, 0, 21, \"Follow up\" }\n} )"
+            }
+          }
+        ],
+        "measures": [
+          {
+            "name": "Total visits",
+            "expression": "COUNTROWS ( Visits )",
+            "formatString": "0",
+            "lineageTag": "9ff0211d-5f88-5794-a92d-4b33f8fd1811"
+          },
+          {
+            "name": "Due now",
+            "expression": "COALESCE ( CALCULATE ( [Total visits], KEEPFILTERS ( Visits[Decision] = \"Follow up\" ) ), 0 )",
+            "formatString": "0",
+            "lineageTag": "72e927a8-a87c-5529-ae1c-87ae73db95e3"
+          },
+          {
+            "name": "Completed",
+            "expression": "COALESCE ( CALCULATE ( [Total visits], KEEPFILTERS ( Visits[Decision] = \"Complete\" ) ), 0 )",
+            "formatString": "0",
+            "lineageTag": "cad89bee-dcbf-5a6a-8444-140c6bca9060"
+          },
+          {
+            "name": "To review",
+            "expression": "COALESCE ( CALCULATE ( [Total visits], KEEPFILTERS ( Visits[Decision] = \"Review\" ) ), 0 )",
+            "formatString": "0",
+            "lineageTag": "57affdc4-715b-5453-a596-de6b44ea8f03"
+          },
+          {
+            "name": "Completion rate",
+            "expression": "DIVIDE ( [Completed], [Total visits] )",
+            "formatString": "0.0%",
+            "lineageTag": "6167c4e3-0f38-5b1f-9057-9cb7ceff360d"
+          },
+          {
+            "name": "SQL differences",
+            "expression": "COALESCE ( COUNTROWS ( FILTER ( Visits, Visits[Decision] <> Visits[SQL result] ) ), 0 )",
+            "formatString": "0",
+            "lineageTag": "33355ceb-630e-5195-b342-dd8f19b859f3"
+          }
+        ],
+        "lineageTag": "51569522-d5ba-538a-b393-778f8e07fdc3"
+      }
+    ],
+    "relationships": [
+      {
+        "name": "5ceba48a-2681-40cc-9a2f-fb9842b155da",
+        "fromTable": "Visits",
+        "fromColumn": "Brand",
+        "toTable": "Brands",
+        "toColumn": "Brand",
+        "crossFilteringBehavior": "oneDirection"
+      }
+    ],
+    "sourceQueryCulture": "en-AU",
+    "dataAccessOptions": {
+      "legacyRedirects": true,
+      "returnErrorValuesAsNull": true
+    },
+    "cultures": [
+      {
+        "name": "en-AU"
+      }
+    ]
+  },
+  "name": "CreatorLocal"
+}

@@ -1,0 +1,29 @@
+Requirement,Test,Scenario,Expected,Actual,SQLite result
+BR01,T01,Count decisions and distinct IDs,"(36, 36)","(36, 36)",PASS
+BR01,T02,Find events with no visit,['V99'],['V99'],PASS
+BR01,T03,Retain V02 without a post,,,PASS
+BR02,T04,V04 two live updates count once,"(1, 2)","(1, 2)",PASS
+BR02,T05,V07 removed after publication,"(5, 'Follow up')","(5, 'Follow up')",PASS
+BR02,T06,V15 simultaneous event IDs 9 and 10,"(10, 'Complete')","(10, 'Complete')",PASS
+BR02,T07,V33 23:59 included and V12 next day excluded,"('Complete', 'Follow up')","('Complete', 'Follow up')",PASS
+BR03,T08,V18 unconfirmed even though live,Review,Review,PASS
+BR03,T09,V10 date missing,Review,Review,PASS
+BR03,T10,V37 future visit in temporary test,Review,Review,PASS
+BR04,T11,V01 age in days and action,"(6, 'Wait')","(6, 'Wait')",PASS
+BR04,T12,V02 age in days and action,"(7, 'Follow up')","(7, 'Follow up')",PASS
+BR04,T13,V03 age in days and action,"(8, 'Follow up')","(8, 'Follow up')",PASS
+BR05,T14,Leading brand and backlog,"('Kite', 4)","('Kite', 4)",PASS
+BR05,T15,Oldest visit and stable order for ties,36 07 22 08 31 03 12 19 02 23 24,36 07 22 08 31 03 12 19 02 23 24,PASS
+BR05,T16,Brand dense ranks,"[1, 2, 3, 3, 4, 4]","[1, 2, 3, 3, 4, 4]",PASS
+BR06,T17,Due / Complete / Wait / Review,"(11, 14, 7, 4)","(11, 14, 7, 4)",PASS
+BR06,T18,Completion including all review visits,38.9,38.9,PASS
+BR06,T19,Zero due gives blank shares,6,6,PASS
+BR07,T20,Next day V01 / V12 / V29,"('Follow up', 'Complete', 'Follow up')","('Follow up', 'Complete', 'Follow up')",PASS
+BR07,T21,Rollback restores all rows,True,True,PASS
+BR07,T22,Reject second reporting date,True,True,PASS
+BR07,T23,Reject removal of the only date,True,True,PASS
+BR07,T24,Reject impossible date,True,True,PASS
+BR03,T25,List all held visits,"['V05', 'V10', 'V18', 'V27']","['V05', 'V10', 'V18', 'V27']",PASS
+BR05,T26,Juniper still needs review,"(0, 1)","(0, 1)",PASS
+BR04,T27,Live post wins on day seven,Complete,Complete,PASS
+BR02,T28,Exclude exact next midnight,Follow up,Follow up,PASS

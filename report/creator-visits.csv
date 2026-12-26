@@ -1,0 +1,37 @@
+visit_id,brand,visit_date,confirmed,as_of,age_days,published,latest_event,action
+V01,Cedar,2026-12-04,1,2026-12-10,6,0,,Wait
+V02,Cedar,2026-12-03,1,2026-12-10,7,0,,Follow up
+V03,Cedar,2026-12-02,1,2026-12-10,8,0,,Follow up
+V04,Cedar,2026-12-03,1,2026-12-10,7,1,2,Complete
+V05,Cedar,2026-12-03,0,2026-12-10,7,0,,Review
+V06,Cedar,2026-11-29,1,2026-12-10,11,1,3,Complete
+V07,Harbour,2026-11-24,1,2026-12-10,16,0,5,Follow up
+V08,Harbour,2026-12-01,1,2026-12-10,9,0,,Follow up
+V09,Harbour,2026-12-06,1,2026-12-10,4,0,,Wait
+V10,Harbour,,1,2026-12-10,,0,,Review
+V11,Harbour,2026-12-04,1,2026-12-10,6,1,6,Complete
+V12,Harbour,2026-12-02,1,2026-12-10,8,0,,Follow up
+V13,Juniper,2026-12-06,1,2026-12-10,4,0,,Wait
+V14,Juniper,2026-12-09,1,2026-12-10,1,1,8,Complete
+V15,Juniper,2026-12-03,1,2026-12-10,7,1,10,Complete
+V16,Juniper,2026-12-05,1,2026-12-10,5,1,11,Complete
+V17,Juniper,2026-11-26,1,2026-12-10,14,1,12,Complete
+V18,Juniper,2026-12-02,0,2026-12-10,8,1,13,Review
+V19,Kite,2026-12-02,1,2026-12-10,8,0,,Follow up
+V20,Kite,2026-11-28,1,2026-12-10,12,1,14,Complete
+V21,Kite,2026-12-10,1,2026-12-10,0,0,,Wait
+V22,Kite,2026-11-27,1,2026-12-10,13,0,16,Follow up
+V23,Kite,2026-12-03,1,2026-12-10,7,0,,Follow up
+V24,Kite,2026-12-03,1,2026-12-10,7,0,,Follow up
+V25,Marlow,2026-12-03,1,2026-12-10,7,1,17,Complete
+V26,Marlow,2026-11-23,1,2026-12-10,17,1,18,Complete
+V27,Marlow,2026-12-09,0,2026-12-10,1,0,,Review
+V28,Marlow,2026-12-07,1,2026-12-10,3,0,,Wait
+V29,Marlow,2026-12-04,1,2026-12-10,6,0,,Wait
+V30,Marlow,2026-12-03,1,2026-12-10,7,1,19,Complete
+V31,Vale,2026-12-01,1,2026-12-10,9,0,,Follow up
+V32,Vale,2026-11-30,1,2026-12-10,10,1,20,Complete
+V33,Vale,2026-12-03,1,2026-12-10,7,1,21,Complete
+V34,Vale,2026-12-06,1,2026-12-10,4,0,,Wait
+V35,Vale,2026-12-09,1,2026-12-10,1,1,22,Complete
+V36,Vale,2026-11-19,1,2026-12-10,21,0,,Follow up

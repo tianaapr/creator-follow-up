@@ -1,0 +1,8 @@
+.DS_Store
+.pbi/
+__pycache__/
+*.pyc
+*.abf
+*.pbix
+*.log
+runs/
