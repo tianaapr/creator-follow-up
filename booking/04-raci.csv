@@ -1,0 +1,9 @@
+ID,Deliverable,Project coordinator,BA,Integration lead,Support,Venue lead,Change owner
+W1,Scope and owners,R,C,C,I,C,A
+W2,Reconciliation and issue capture,A,R,C,R,C,I
+W3,Staging and reset,C,I,A,R,I,I
+W4,Acceptance pack,A,R,C,C,C,I
+W5,Retry and move tests,I,R,A,R,C,I
+W6,Scheduled cycle,I,C,A,R,I,I
+W7,Operational acceptance,C,R,C,C,A,I
+W8,Decision and handover,R,C,C,R,C,A

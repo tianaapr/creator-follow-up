@@ -1,0 +1,8 @@
+Requirement,Story,Test,Booking,Scenario,Expected,Observed,Baseline,Defect,Simulated retest,Proposed owner,Integration release
+BR-01,US-01,T01,B003,Invoice confirmation,One matching event,No event,Fail,D-01,Pass,Venue operations,Hold
+BR-01,US-01,T02,B001,Card confirmation,One matching event,One matching event,Pass,,Pass,Venue operations,Hold
+BR-02,US-02,T03,B005,Cancellation,No event,One stale event,Fail,D-02,Pass,Venue operations,Hold
+BR-03,US-03,T04,B014,Reschedule,4 Feb 12:00,1 Feb 12:00,Fail,D-03,Pass,Integration team,Hold
+BR-04,US-04,T05,B011,Duplicate prevention,One matching event,Two events,Fail,D-04,Pass,Integration team,Hold
+BR-02,US-02,T06,B007,Pending order,No event,No event,Pass,,Pass,Venue operations,Hold
+BR-01,US-01,T07,B018,Second invoice,One matching event,No event,Fail,D-01,Pass,Venue operations,Hold

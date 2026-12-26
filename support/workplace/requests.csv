@@ -1,0 +1,21 @@
+Ticket,Action,Source,Role,Approved,Identity,UsageLocation,Seat,Effective,Retention,Expected
+J01,Join,Cloud,Coordinator,Yes,New,AU,Yes,Now,NA,Plan starter
+J02,Join,Cloud,Coordinator,No,New,AU,Yes,Now,NA,Hold approval
+J03,Join,Cloud,Coordinator,Yes,Exists,AU,Yes,Now,NA,Check duplicate
+J04,Join,Cloud,Coordinator,Yes,New,,Yes,Now,NA,Confirm location
+J05,Join,Cloud,Coordinator,Yes,New,AU,No,Now,NA,Request licence
+J06,Join,AD,Coordinator,Yes,New,AU,Yes,Now,NA,Route to AD owner
+J07,Join,Cloud,GlobalAdmin,Yes,New,AU,Yes,Now,NA,Escalate privilege
+J08,Join,Cloud,Coordinator,Yes,New,AU,Yes,Later,NA,Schedule
+M01,Move,Cloud,Analyst,Yes,Exists,AU,Yes,Now,NA,Replace access
+M02,Move,Cloud,Analyst,Yes,New,AU,Yes,Now,NA,Verify identity
+M03,Move,AD,Analyst,Yes,Exists,AU,Yes,Now,NA,Route to AD owner
+M04,Move,Cloud,Analyst,No,Exists,AU,Yes,Now,NA,Hold approval
+L01,Leave,Cloud,Coordinator,Yes,Exists,AU,Yes,Now,Pending,Contain and retain
+L02,Leave,Cloud,Coordinator,Yes,Exists,AU,Yes,Later,Ready,Schedule
+L03,Leave,AD,Analyst,Yes,Exists,AU,Yes,Now,Pending,Contain with AD owner
+L04,Leave,Cloud,Analyst,Yes,Exists,AU,No,Now,Ready,Contain and transfer
+L05,Leave,Cloud,Analyst,No,Exists,AU,Yes,Now,Ready,Hold approval
+L06,Leave,Cloud,Analyst,Yes,New,AU,Yes,Now,Ready,Verify identity
+X01,Join,Unknown,Analyst,Yes,New,AU,Yes,Now,NA,Manual review
+X02,Move,Cloud,Analyst,Yes,Exists,AU,Yes,,NA,Manual review

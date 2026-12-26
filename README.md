@@ -4,6 +4,14 @@
 
 Which creator visits need a reminder, and which records need investigation first? This personal, AI-assisted project uses fictional data for six brands. No messages are sent. It is separate from employment.
 
+## Related venue operations exercises
+
+| Role | Decision to practise | Evidence |
+|---|---|---|
+| ICT project support | Would seven passing snapshot tests justify release? | [Booking delivery pack](booking/README.md) · charter, Gantt, RAID, RACI, weekly status, change and closure |
+| Service desk | What should happen when a coordinator changes roles? | [Windows and access lab](support/workplace/README.md) · PowerShell, synthetic access requests and six troubleshooting cases |
+| Interview practice | How would you explain the next step in 45 seconds? | [Offline practice page](support/workplace/practice.html) · download the project and open the file locally |
+
 ## Two different priorities
 
 A coordinator working oldest first would start with **V36 at Vale**, open for 21 days. A supervisor assigning people to brands would start with **Kite**, which has four of the 11 due visits. Juniper has no due visits but still has an exception. V18 has a live post and no confirmed visit.

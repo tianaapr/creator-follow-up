@@ -1,0 +1,6 @@
+booking_id,status,payment,starts_at,events,calendar_time,finding
+B003,confirmed,invoice,2027-02-01 10:00,0,,missing
+B005,cancelled,card,2027-02-02 10:00,1,2027-02-02 10:00,unexpected
+B011,confirmed,card,2027-02-03 10:00,2,2027-02-03 10:00,duplicate
+B014,confirmed,card,2027-02-04 12:00,1,2027-02-01 12:00,time mismatch
+B018,confirmed,invoice,2027-02-05 12:00,0,,missing

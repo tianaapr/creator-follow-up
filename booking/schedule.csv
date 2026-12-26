@@ -1,0 +1,9 @@
+ID,Activity,Start,Finish,Dependencies,Hours,Status
+W1,Scope and owners,2027-01-11,2027-01-11,,2,Proposed
+W2,Replay baseline,2027-01-12,2027-01-13,W1,5,Proposed
+W3,Prepare staging,2027-01-12,2027-01-15,W1,7,Proposed
+W4,Confirm test pack,2027-01-14,2027-01-15,W2,4,Proposed
+W5,Replay and move,2027-01-18,2027-01-19,W3 W4,8,Blocked
+W6,Observe scheduled cycle,2027-01-20,2027-01-20,W5,4,Blocked
+W7,Venue acceptance,2027-01-21,2027-01-21,W6,4,Blocked
+W8,Decision and handover,2027-01-22,2027-01-22,W7,2,Blocked

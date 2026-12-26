@@ -1,0 +1,35 @@
+Case,Expected,Observed,Result
+J01,Plan starter,Plan starter,PASS
+J02,Hold approval,Hold approval,PASS
+J03,Check duplicate,Check duplicate,PASS
+J04,Confirm location,Confirm location,PASS
+J05,Request licence,Request licence,PASS
+J06,Route to AD owner,Route to AD owner,PASS
+J07,Escalate privilege,Escalate privilege,PASS
+J08,Schedule,Schedule,PASS
+M01,Replace access,Replace access,PASS
+M02,Verify identity,Verify identity,PASS
+M03,Route to AD owner,Route to AD owner,PASS
+M04,Hold approval,Hold approval,PASS
+L01,Contain and retain,Contain and retain,PASS
+L02,Schedule,Schedule,PASS
+L03,Contain with AD owner,Contain with AD owner,PASS
+L04,Contain and transfer,Contain and transfer,PASS
+L05,Hold approval,Hold approval,PASS
+L06,Verify identity,Verify identity,PASS
+X01,Manual review,Manual review,PASS
+X02,Manual review,Manual review,PASS
+A01 authorised booking task,True,True,PASS
+A02 starter cannot read totals,False,False,PASS
+A03 mover can read totals,True,True,PASS
+A04 old access removed,True,True,PASS
+A05 detect accidental union,True,True,PASS
+A06 unapproved move leaves access unchanged,True,True,PASS
+A07 no premature lockout,True,True,PASS
+A08 block lab access despite pending retention,0,0,PASS
+A09 no privileged grant,0,0,PASS
+A10 missing seat holds the starter,0,0,PASS
+A11 duplicate starter held,0,0,PASS
+A12 no cloud write for an AD change,True,True,PASS
+A13 repeat departure stays contained,0,0,PASS
+A14 no deletion decision,False,False,PASS

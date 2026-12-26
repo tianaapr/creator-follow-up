@@ -1,0 +1,25 @@
+booking_id,room,status,payment,starts_at
+B001,A,confirmed,card,2027-02-01 10:00
+B002,A,confirmed,card,2027-02-01 12:00
+B003,B,confirmed,invoice,2027-02-01 10:00
+B004,B,confirmed,card,2027-02-01 12:00
+B005,A,cancelled,card,2027-02-02 10:00
+B006,A,confirmed,invoice,2027-02-02 12:00
+B007,B,pending,card,2027-02-02 10:00
+B008,B,confirmed,card,2027-02-02 12:00
+B009,A,cancelled,invoice,2027-02-03 10:00
+B010,A,confirmed,card,2027-02-03 12:00
+B011,B,confirmed,card,2027-02-03 10:00
+B012,B,confirmed,invoice,2027-02-03 12:00
+B013,A,confirmed,card,2027-02-04 10:00
+B014,A,confirmed,card,2027-02-04 12:00
+B015,B,confirmed,invoice,2027-02-04 10:00
+B016,B,confirmed,card,2027-02-04 12:00
+B017,A,confirmed,card,2027-02-05 10:00
+B018,A,confirmed,invoice,2027-02-05 12:00
+B019,B,pending,card,2027-02-05 10:00
+B020,B,cancelled,card,2027-02-05 12:00
+B021,A,confirmed,invoice,2027-02-06 10:00
+B022,A,confirmed,card,2027-02-06 12:00
+B023,B,confirmed,card,2027-02-06 10:00
+B024,B,confirmed,invoice,2027-02-06 12:00

@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en-AU"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>On shift · Service desk and project support</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f4ed;color:#153a37;font:17px/1.5 system-ui,sans-serif}main{width:min(94%,800px);margin:3vh auto;padding:16px}header,footer,.bar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+small,footer{font-size:14px}header{border-bottom:2px solid #173d3a;padding-bottom:16px;font-size:14px}header b{letter-spacing:.1em}h1{font:normal clamp(32px,5vw,54px)/1.08 Georgia,serif;margin:24px 0 10px;letter-spacing:-.03em}
+p{margin:10px 0 18px}section{background:white;border-radius:16px;padding:clamp(16px,4vw,32px);margin:20px 0;border:1px solid #d7dbd2;box-shadow:0 4px 0 #e0e5dc}
+button{border:1px solid #8ca7a1;cursor:pointer;min-height:46px;border-radius:10px;background:transparent;color:inherit;text-align:left;font:inherit;padding:11px 15px}
+button:focus-visible{outline:3px solid #ac5211;outline-offset:2px}button:hover:enabled{background:#e2f2ed}button:disabled{cursor:default;opacity:1}
+#answers{display:grid;gap:10px}#answers button.good{background:#d8f1e3;border-color:#197853}#answers button.bad{background:#ffe9d8;border-color:#9b4318}
+#next{background:#143e3b;color:white;border:none}#next:hover{background:#236b62}#why{border-left:3px solid #e99f4c;padding-left:16px;margin-top:20px}#why:empty{display:none}
+progress{width:100%;accent-color:#28776b;height:9px}#tag{font-size:14px;font-weight:bold;color:#77552c}#case{margin:14px 0 20px;font-size:21px;line-height:1.35}#counter{font-variant-numeric:tabular-nums}footer{margin-top:24px;color:#385854}
+</style>
+<main>
+<header><b>ON SHIFT &nbsp; / &nbsp; 01</b><span>Fictional practice · Offline</span></header>
+<h1>What would you do next?</h1>
+<p>Read the ticket aloud. Give a 45-second answer in your own words, then choose your next step.</p>
+<div class="bar"><span id="counter"></span><span id="score"></span></div>
+<progress max="12" value="0" aria-label="Cases answered"></progress>
+<section><div class="bar"><span id="tag"></span><button id="timer">Start 45 s</button></div>
+<h2 tabindex="-1" id="case"></h2><div id="answers"></div><p id="why" role="status"></p></section>
+<div class="bar"><button id="reset">Start again</button><button id="next" hidden>Next case →</button></div>
+<footer>Service desk / Project support <span>Nothing is recorded or sent.</span></footer></main>
+<script>
+const cases=[
+['J05 · Starter','An approved starter has no available Microsoft 365 seat. What happens next?',['Create a second identity','Ask the licence owner to check capacity','Mark the starter ready'],1,'Keep one identity. Record the licence blocker, owner and update time. Verify the workload after allocation.'],
+['J06 · Hybrid identity','A starter is managed in on-premises AD. Who should handle the identity?',['The authoritative AD owner, then verify sync','A second cloud account owner','The calendar editor'],0,'Check the source before making a change. A second account could cause a duplicate.'],
+['M01 · Change of role','The new analyst can see reports and can still edit the old queue. Can you close?',['Yes, the report works','Yes, if the user agrees','No, review the old entitlement and test both roles'],2,'Compare effective access with the approved difference. Verify an allowed task and a denied former task.'],
+['L01 · Departure','The departure time has arrived. Retention approval is still pending. What takes priority?',['Wait for a mailbox decision','Coordinate access containment and preserve the data','Remove all files immediately'],1,'Treat sign-in and session checks separately from retention. Confirm the handover owner.'],
+['W01 · Windows','Only one Windows client freezes. The same test booking opens on the web. What next?',['Save work and check the app error at the reported time','Declare a service-wide outage','Change the account role'],0,'Record version, time and scope. Use the web fallback if authorised and retest the desktop action.'],
+['W02 · Addressing','A workstation has a 169.254.x.x address and no IPv4 gateway. Which check is most useful?',['Review the M365 licence','Request a new account','Check link, intended adapter and DHCP availability'],2,'A link-local address warrants checking lease and network access. It does not identify the exact root cause.'],
+['W03 · DNS','A public site resolves but a private venue name fails off-site. Where do you look?',['The calendar export','Approved VPN path and internal DNS','The report licence'],1,'Public DNS success says little about the internal resolver. Compare with a working authorised device.'],
+['W04 · VPN','The Windows profile query returned successfully. Does that prove remote access?',['Yes, close the ticket','Yes, if the laptop is online','No, confirm tunnel state and an authorised app task'],2,'A saved profile can be disconnected. Check the approved client, name resolution and the user task.'],
+['I1 · Reconciliation','There are 19 confirmations and 19 events. Is that enough to release?',['No, compare each ID, status and time','Yes, the totals match','Check only card bookings'],0,'Two missing entries are offset by one stale event and one extra copy. Another event has the wrong time.'],
+['D-03 · Reschedule','B014 has the right time but E014 was replaced. What should you record?',['Passed because the time is right','Hold and request event identity evidence','A new payment issue'],1,'BR-03 requires the original event to survive the move. A time-only comparison misses the difference.'],
+['D1 · Dependency','Staging slips to Monday 18 January. The scheduled cycle still needs a full day. What do you propose?',['Drop the cycle','Sign off on the corrected copy','Move the decision to 25 January and reconfirm the witness'],2,'Keep the sequence of retry, move, scheduled cycle and venue checks. Confirm the revised window with the change owner.'],
+['CAL-01 · Decision','All seven snapshot tests pass in a corrected copy. The venue has not witnessed a run. What can close?',['Close the analysis exercise and keep the integration on hold','Close the operational change','Mark the Jira sprint complete'],0,'Record the work completed and hand over open actions. Staging, venue acceptance and release approval remain outstanding.']
+];
+const by=id=>document.getElementById(id);
+let index=0,score=0,locked=false,timer,missed=[];
+function stop(){clearInterval(timer);by('timer').textContent='Start 45 s'}
+function update(){by('score').textContent=score+' correct';document.querySelector('progress').value=index+(locked?1:0)}
+function show(){
+ stop();locked=false;update();by('answers').replaceChildren();by('why').textContent='';by('next').hidden=true;
+ const done=index===cases.length;by('timer').hidden=done;by('timer').disabled=false;
+ by('counter').textContent=done?'Complete':'Case '+(index+1)+' of '+cases.length;
+ if(done){by('tag').textContent='Handover';by('case').textContent=score+' of '+cases.length+' correct';by('why').textContent=missed.length?'Practise again — '+missed.join(', '):'Now explain one decision without the options. Include the owner, evidence and next update.';return}
+ const [tag,title,answers]=cases[index];by('tag').textContent=tag;by('case').textContent=title;
+ answers.forEach((a,n)=>{const b=document.createElement('button');b.textContent=String.fromCharCode(65+n)+'   '+a;b.onclick=()=>choose(n);by('answers').append(b)})
+}
+function choose(n){
+ if(locked||index>=cases.length)return;
+ locked=true;stop();by('timer').disabled=true;const [tag,title,answers,right,why]=cases[index];
+ if(n===right)score++;else missed.push(tag.split(' · ')[0]);
+ Array.from(by('answers').children).forEach((b,i)=>{b.disabled=true;if(i===right)b.className='good';else if(i===n)b.className='bad'});
+ by('why').textContent=(n===right?'Correct. ':'Best answer '+String.fromCharCode(65+right)+'. ')+why;
+ update();by('next').textContent=index===cases.length-1?'See results':'Next case →';by('next').hidden=false;by('next').focus()
+}
+by('timer').onclick=()=>{stop();let end=Date.now()+45000;by('timer').textContent='45 s';timer=setInterval(()=>{let s=Math.ceil((end-Date.now())/1000);if(s<=0){stop();by('timer').textContent='Time up · retry'}else by('timer').textContent=s+' s'},250)};
+by('next').onclick=()=>{if(locked){index++;show();by('case').focus()}};
+by('reset').onclick=()=>{index=0;score=0;missed=[];show();by('case').focus()};
+show();
+</script></html>

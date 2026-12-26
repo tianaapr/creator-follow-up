@@ -1,0 +1,11 @@
+ID,Type,Priority,Work,Owner,Review by,Condition,Response,Exit evidence,State
+R1,Risk,High,W5,Integration lead,2027-01-18,Repeated notifications may create multiple events,Replay the same notification twice and compare IDs,One unchanged event after retry,Open
+R2,Risk,High,W7,Venue lead,2027-01-21,Correct start could hide the wrong room,Check room against the booking record before confirming availability,Venue witness record,Open
+A1,Assumption,High,W1,Venue lead,2027-01-11,Booking status and Sydney start time are authoritative,Confirm source and timezone before extracts,Documented field ownership,Unverified
+A2,Assumption,Medium,W2,BA,2027-01-12,Exports cover the same interval,Record start and end boundaries and timezone,Matched windows,Unverified
+I1,Issue,High,W2,Integration lead,2027-01-13,D-01 B003 and B018 are missing,Trace confirmed invoices without changing payment state,T01 and T07 evidence in staging,Open
+I2,Issue,High,W2,Integration lead,2027-01-13,D-02 cancelled B005 still appears,Investigate event removal against source status,T03 with unrelated bookings intact,Open
+I3,Issue,High,W5,Integration lead,2027-01-19,D-03 B014 has the old time,Track E014 before and after the move,T04 same event ID at new time,Open
+I4,Issue,High,W5,Integration lead,2027-01-19,D-04 B011 appears twice,Confirm canonical event before reconciling,T05 with one approved event after replay,Open
+D1,Dependency,High,W3,Integration lead,2027-01-15,Staging and safe reset required for W5,Escalate if unavailable and replan W5 to W8,Reset demonstration and access confirmation,Pending
+D2,Dependency,High,W7,Project coordinator,2027-01-15,Venue witness required for acceptance,Book a named delegate before W5,Accepted test appointment,Pending

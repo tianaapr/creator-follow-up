@@ -1,0 +1,32 @@
+ID,Scenario,Expected,Observed,Result
+P01,calendar export matches SQL,True,True,PASS
+P02,bookings export matches SQL,True,True,PASS
+P03,Bookings and confirmations,"(24, 19)","(24, 19)",PASS
+P04,Calendar entries,19,19,PASS
+P05,Exceptions by ID,"{'B003': 'missing', 'B005': 'unexpected', 'B011': 'duplicate', 'B014': 'time mismatch', 'B018': 'missing'}","{'B003': 'missing', 'B005': 'unexpected', 'B011': 'duplicate', 'B014': 'time mismatch', 'B018': 'missing'}",PASS
+P06,Exception register,"{'B003': 'missing', 'B005': 'unexpected', 'B011': 'duplicate', 'B014': 'time mismatch', 'B018': 'missing'}","{'B003': 'missing', 'B005': 'unexpected', 'B011': 'duplicate', 'B014': 'time mismatch', 'B018': 'missing'}",PASS
+P07,Initial orphan count,0,0,PASS
+P08,Matrix coverage,7,7,PASS
+P09,Four defects,4,4,PASS
+P10,Initial pass count,2,2,PASS
+P11,T01 and T07 share D-01,"['T01', 'T07']","['T01', 'T07']",PASS
+P12,Matrix matches first run,True,True,PASS
+P13,Corrected snapshot,{},{},PASS
+P14,Snapshot passes,7,7,PASS
+P15,Corrected orphan count,0,0,PASS
+P16,Move keeps E014,True,True,PASS
+P17,Time still matches after ID replacement,{},{},PASS
+P18,Identity check rejects replacement,False,False,PASS
+P19,Unlinked event is detected separately,1,1,PASS
+P20,Second copy triggers review,{'B011': 'duplicate'},{'B011': 'duplicate'},PASS
+P21,Original events restored,True,True,PASS
+P22,Schedule and RACI coverage,True,True,PASS
+P23,Base hours,36,36,PASS
+P24,All dependencies precede their task,True,True,PASS
+P25,Weekday bounds,True,True,PASS
+P26,One accountable owner and at least one worker,True,True,PASS
+P27,RAID linked to known tasks and owners,True,True,PASS
+P28,RAID categories,4,4,PASS
+P29,Only all evidence permits a hypothetical release,1,1,PASS
+P30,Missing approval remains on hold,False,False,PASS
+P31,Snapshot alone remains on hold,False,False,PASS

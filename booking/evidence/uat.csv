@@ -1,0 +1,8 @@
+case,snapshot scenario,booking,expected,observed,baseline,simulated retest
+T01,Invoice confirmation,B003,One matching event,No event,Fail,Pass
+T02,Card confirmation,B001,One matching event,One matching event,Pass,Pass
+T03,Cancellation,B005,No event,One stale event,Fail,Pass
+T04,Reschedule,B014,4 Feb 12:00,1 Feb 12:00,Fail,Pass
+T05,Duplicate prevention,B011,One matching event,Two events,Fail,Pass
+T06,Pending order,B007,No event,No event,Pass,Pass
+T07,Second invoice,B018,One matching event,No event,Fail,Pass

@@ -6,3 +6,7 @@ __pycache__/
 *.pbix
 *.log
 runs/
+support/workplace/device-check.txt
+support/workplace/access-check.txt
+support/workplace/local-summary.txt
+support/workplace/local-access.txt
