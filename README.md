@@ -25,7 +25,7 @@ A coordinator working oldest first would start with **V36 at Vale**, open for 21
 
 Download and extract the repository. Open **report/dashboard.html** in a browser. Choose Kite, then Juniper and Review. Reset to see the oldest eligible visit.
 
-For Windows Power BI Desktop, open **report/CreatorLocal.pbip** with its two folders in place. Refresh and clear selections. The six cards showed 36 visits, 11 due, 14 complete, four held, 38.9% completion and zero DAX versus SQLite differences on the fixed example. The separate [DAX audit](report/CreatorOps.SemanticModel/DAXQueries/CreatorOps-Audit.dax) is supplied for repeat testing.
+For Windows Power BI Desktop, open **report/CreatorLocal.pbip** with its two folders in place. Refresh and clear selections. The six cards showed 36 visits, 11 due, 14 complete, four held, 38.9% completion and zero DAX versus SQLite differences on the fixed example. The separate [DAX audit](report/CreatorOps.SemanticModel/DAXQueries/CreatorOps-Audit.dax) returned **PASS** in Power BI Desktop. See the [audit result and scope](evidence/desktop.md).
 
 With Python 3.9+ and SQLite 3.25+ run these commands from the project root.
 
