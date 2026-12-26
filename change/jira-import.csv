@@ -1,0 +1,9 @@
+Work item ID,Parent,Work type,Summary,Description,Labels
+1,,Epic,[EP01] Decide when a visit needs follow-up,"CreatorOps personal simulation. Compare two queue policies on 36 fictional visits. Keep reporting, approval and outreach separate. No actual reminders.",creator-ops
+2,1,Story,[US01] Keep one decision per visit,"BR01 / BR02. As a coordinator I need to keep every visit once, apply the Sydney cut-off and use the most recent eligible event. Exclude V99. Verify T01–T07 and T28.",creator-ops
+3,1,Story,[US02] Hold unconfirmed visits and apply day seven,"BR03 / BR04. As a supervisor I want questionable visits reviewed before publication checks. V18 stays on hold. Check ages 6, 7 and 8 with T08–T13, T25 and T27.",creator-ops
+4,1,Story,[US03] Assign work and reconcile the completion rate,"BR05 / BR06. As an analyst I need the oldest case and the busiest brand distinguished. Show V36 first, Kite at 4 and completion at 14/36. T14–T19 and T26.",creator-ops
+5,1,Bug,[D01] Stop duplicate reporting dates doubling the queue,"BR07. Reproduced 72 rows for 36 IDs with two reporting dates. Retest the one-date constraint, next-day replay and rollback in T20–T24. No contact sent.",creator-ops
+6,1,Task,[U05] Verify the fixed report and handover,BR08 / D02. Compare the six Desktop cards with SQLite. Verify a dated rebuild does not change the original. The original Power Query failure remains unresolved.,creator-ops
+7,1,Task,[CR01] Compare day five with day seven,BR04 / BR05 / BR06. Use separate SQL views. Confirm only V01 and V29 move from Wait to Follow up. Check ages 4–7 and rollback. Do not alter Power BI or authorise outreach.,creator-ops
+8,1,Task,[QA01] Record regression results and release decision,"Check U01–U06 against the matrix. Record SQL and CR01 results. Hold operational use pending owner approval, team capacity and duplicate contact controls.",creator-ops

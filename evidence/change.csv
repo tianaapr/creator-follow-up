@@ -1,0 +1,19 @@
+Test,Check,Expected,Observed,Result
+C01,Day seven matches every official visit,"[('V01', 'Wait'), ('V02', 'Follow up'), ('V03', 'Follow up'), ('V04', 'Complete'), ('V05', 'Review'), ('V06', 'Complete'), ('V07', 'Follow up'), ('V08', 'Follow up'), ('V09', 'Wait'), ('V10', 'Review'), ('V11', 'Complete'), ('V12', 'Follow up'), ('V13', 'Wait'), ('V14', 'Complete'), ('V15', 'Complete'), ('V16', 'Complete'), ('V17', 'Complete'), ('V18', 'Review'), ('V19', 'Follow up'), ('V20', 'Complete'), ('V21', 'Wait'), ('V22', 'Follow up'), ('V23', 'Follow up'), ('V24', 'Follow up'), ('V25', 'Complete'), ('V26', 'Complete'), ('V27', 'Review'), ('V28', 'Wait'), ('V29', 'Wait'), ('V30', 'Complete'), ('V31', 'Follow up'), ('V32', 'Complete'), ('V33', 'Complete'), ('V34', 'Wait'), ('V35', 'Complete'), ('V36', 'Follow up')]","[('V01', 'Wait'), ('V02', 'Follow up'), ('V03', 'Follow up'), ('V04', 'Complete'), ('V05', 'Review'), ('V06', 'Complete'), ('V07', 'Follow up'), ('V08', 'Follow up'), ('V09', 'Wait'), ('V10', 'Review'), ('V11', 'Complete'), ('V12', 'Follow up'), ('V13', 'Wait'), ('V14', 'Complete'), ('V15', 'Complete'), ('V16', 'Complete'), ('V17', 'Complete'), ('V18', 'Review'), ('V19', 'Follow up'), ('V20', 'Complete'), ('V21', 'Wait'), ('V22', 'Follow up'), ('V23', 'Follow up'), ('V24', 'Follow up'), ('V25', 'Complete'), ('V26', 'Complete'), ('V27', 'Review'), ('V28', 'Wait'), ('V29', 'Wait'), ('V30', 'Complete'), ('V31', 'Follow up'), ('V32', 'Complete'), ('V33', 'Complete'), ('V34', 'Wait'), ('V35', 'Complete'), ('V36', 'Follow up')]",PASS
+C02,One decision per visit per option,"[(5, 36, 36), (7, 36, 36)]","[(5, 36, 36), (7, 36, 36)]",PASS
+C03,"Due, complete, wait, review","[(5, 13, 14, 5, 4), (7, 11, 14, 7, 4)]","[(5, 13, 14, 5, 4), (7, 11, 14, 7, 4)]",PASS
+C04,Entire change set,"[('V01', 'Cedar', 6, 'Wait', 'Follow up'), ('V29', 'Marlow', 6, 'Wait', 'Follow up')]","[('V01', 'Cedar', 6, 'Wait', 'Follow up'), ('V29', 'Marlow', 6, 'Wait', 'Follow up')]",PASS
+C05,Brand allocation by volume,"[('Kite', 4), ('Cedar', 3), ('Harbour', 3), ('Vale', 2), ('Marlow', 1), ('Juniper', 0)]","[('Kite', 4), ('Cedar', 3), ('Harbour', 3), ('Vale', 2), ('Marlow', 1), ('Juniper', 0)]",PASS
+C06,Oldest first stays the same,"[('V36', 21)]","[('V36', 21)]",PASS
+C07,Orphan remains outside the queue,[],[],PASS
+C08,Age 4 at thresholds 5 and 7,"('Wait', 'Wait')","('Wait', 'Wait')",PASS
+C09,Age 5 at thresholds 5 and 7,"('Follow up', 'Wait')","('Follow up', 'Wait')",PASS
+C10,Age 6 at thresholds 5 and 7,"('Follow up', 'Wait')","('Follow up', 'Wait')",PASS
+C11,Age 7 at thresholds 5 and 7,"('Follow up', 'Follow up')","('Follow up', 'Follow up')",PASS
+C12,Live day five,"('Complete', 'Complete')","('Complete', 'Complete')",PASS
+C13,Unconfirmed overrides live,"('Review', 'Review')","('Review', 'Review')",PASS
+C14,Removal at same time wins by ID,"('Follow up', 'Wait')","('Follow up', 'Wait')",PASS
+C15,Next midnight excluded,"('Follow up', 'Wait')","('Follow up', 'Wait')",PASS
+C16,Missing date,"('Review', 'Review')","('Review', 'Review')",PASS
+C17,Future date,"('Review', 'Review')","('Review', 'Review')",PASS
+C18,Restore all four official outputs,True,True,PASS

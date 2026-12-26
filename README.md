@@ -13,6 +13,16 @@ A coordinator working oldest first would start with **V36 at Vale**, open for 21
 | 10 Dec 2026 · fixed example | 36 | 11 | 14 | 7 | 4 | 38.9% |
 | 11 Dec 2026 · local SQL replay | 36 | 12 | 15 | 5 | 4 | 41.7% |
 
+## Would following up two days earlier help?
+
+![Decision workflow across four roles](change/follow-up.svg)
+
+The [change assessment](docs/change.md) compares day five with day seven. Two extra visits would enter the queue, with no change to completion at the cut-off. I kept the baseline unchanged. [Download the editable BPMN model](change/follow-up.bpmn) or follow the [62-row requirements matrix](evidence/traceability.csv) from each Jira work item to its checks.
+
+**Jira and Confluence rehearsal.** The personal Kanban board contains eight records under the COL key. The Confluence page links all eight records. COL-8 links back to the decision page and stays in progress pending business review. COL-1 is the epic, COL-2 to COL-4 are stories, COL-5 tracks the reporting date defect, COL-6 covers report handover, COL-7 captures the policy comparison and COL-8 records the release gate. The [import file](change/jira-import.csv) contains no assignees. Keys refer to the original exercise and may differ on import. Operational approval remains pending.
+
+The matrix maps T01–T28 to the SQLite tests, R01–R16 to the ordered lines of [rebuild evidence](evidence/refresh.txt) and C01–C18 to the [change checks](evidence/change.csv). U01–U06 are user rehearsal scripts, separate from the automated results.
+
 ## Explore the evidence
 
 - [Business requirements and workflow](docs/requirements.md) covers the decision rules, roles, proposed process and data controls.
@@ -33,6 +43,8 @@ With Python 3.9+ and SQLite 3.25+ run these commands from the project root.
 python3 -B tests/acceptance.py
 python3 -B tests/refresh_test.py
 python3 -B tests/watch_test.py
+python3 -B tests/change.py
+python3 -B tests/trace.py
 python3 -B refresh.py --date 2026-12-11
 ```
 

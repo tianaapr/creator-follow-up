@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1240 690" width="1240" height="690" role="img" aria-labelledby="t d"><title id="t">Creator follow-up at day seven</title><desc id="d">Support logs unmatched posts. Supervisors hold uncertain visits. Coordinators rank overdue visits. Live posts complete eligible visits.</desc><rect width="1240" height="690" fill="#fff"/><defs><marker id="a" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7Z" fill="#405567"/></marker></defs>
+<text x="620" y="24" fill="#11675d" font-family="Arial,sans-serif" font-size="16" font-weight="700" text-anchor="middle">CREATOR OPERATIONS    /    ONE DECISION PER VISIT    /    FIXED SEVEN-DAY RULE</text>
+<rect x="0" y="36" width="1240" height="186" fill="#edf5f8" stroke="#bed0d5"/><rect x="0" y="36" width="116" height="186" fill="#17374a" stroke="#81949e"/>
+<text x="58" y="134.0" fill="white" font-family="Arial,sans-serif" font-size="15" font-weight="700" text-anchor="middle">Analyst</text>
+<rect x="0" y="222" width="1240" height="134" fill="#fcf5e9" stroke="#bed0d5"/><rect x="0" y="222" width="116" height="134" fill="#17374a" stroke="#81949e"/>
+<text x="58" y="294.0" fill="white" font-family="Arial,sans-serif" font-size="15" font-weight="700" text-anchor="middle">Support</text>
+<rect x="0" y="356" width="1240" height="145" fill="#f7f0ee" stroke="#bed0d5"/><rect x="0" y="356" width="116" height="145" fill="#17374a" stroke="#81949e"/>
+<text x="58" y="433.5" fill="white" font-family="Arial,sans-serif" font-size="15" font-weight="700" text-anchor="middle">Supervisor</text>
+<rect x="0" y="501" width="1240" height="175" fill="#eaf7f3" stroke="#bed0d5"/><rect x="0" y="501" width="116" height="175" fill="#17374a" stroke="#81949e"/>
+<text x="58" y="593.5" fill="white" font-family="Arial,sans-serif" font-size="15" font-weight="700" text-anchor="middle">Coordinator</text>
+<circle cx="148" cy="131" r="14" fill="#fff" stroke="#146456" stroke-width="2"/>
+<text x="148" y="171" fill="#15374c" font-family="Arial,sans-serif" font-size="15" font-weight="600" text-anchor="middle">Cut-off</text>
+<rect x="205" y="98" width="120" height="66" rx="10" fill="#fff" stroke="#156b66" stroke-width="2"/>
+<text x="265" y="128" fill="#15374c" font-family="Arial,sans-serif" font-size="15" font-weight="600" text-anchor="middle">Match ID</text>
+<text x="265" y="146" fill="#15374c" font-family="Arial,sans-serif" font-size="15" font-weight="600" text-anchor="middle">at cut-off</text>
+<path d="M400 108l23 23-23 23-23-23Z" stroke="#9a5417" fill="#fff8dc" stroke-width="2"/><path d="M393 124l14 14m0 -14l-14 14" stroke="#9a5417" stroke-width="3"/>
+<text x="400" y="96" fill="#15374c" font-family="Arial,sans-serif" font-size="15" font-weight="600" text-anchor="middle">Visit found?</text>
+<rect x="472" y="98" width="120" height="66" rx="10" fill="#fff" stroke="#156b66" stroke-width="2"/>
+<text x="532" y="128" fill="#15374c" font-family="Arial,sans-serif" font-size="15" font-weight="600" text-anchor="middle">Select latest</text>
+<text x="532" y="146" fill="#15374c" font-family="Arial,sans-serif" font-size="15" font-weight="600" text-anchor="middle">event if any</text>
+<path d="M676 108l23 23-23 23-23-23Z" stroke="#9a5417" fill="#fff8dc" stroke-width="2"/><path d="M669 124l14 14m0 -14l-14 14" stroke="#9a5417" stroke-width="3"/>
+<text x="676" y="78" fill="#15374c" font-family="Arial,sans-serif" font-size="15" font-weight="600" text-anchor="middle">Confirmed with</text>
+<text x="676" y="96" fill="#15374c" font-family="Arial,sans-serif" font-size="15" font-weight="600" text-anchor="middle">valid date?</text>
+<path d="M857 108l23 23-23 23-23-23Z" stroke="#9a5417" fill="#fff8dc" stroke-width="2"/><path d="M850 124l14 14m0 -14l-14 14" stroke="#9a5417" stroke-width="3"/>
+<text x="857" y="96" fill="#15374c" font-family="Arial,sans-serif" font-size="15" font-weight="600" text-anchor="middle">Live post?</text>
+<circle cx="1060" cy="131" r="14" fill="#fff" stroke="#146456" stroke-width="4"/>
+<text x="1060" y="171" fill="#15374c" font-family="Arial,sans-serif" font-size="15" font-weight="600" text-anchor="middle">Complete</text>
+<rect x="340" y="254" width="120" height="66" rx="10" fill="#fff" stroke="#156b66" stroke-width="2"/>
+<text x="400" y="284" fill="#15374c" font-family="Arial,sans-serif" font-size="15" font-weight="600" text-anchor="middle">Log orphan</text>
+<text x="400" y="302" fill="#15374c" font-family="Arial,sans-serif" font-size="15" font-weight="600" text-anchor="middle">outside total</text>
+<circle cx="552" cy="287" r="14" fill="#fff" stroke="#146456" stroke-width="4"/>
+<text x="552" y="327" fill="#15374c" font-family="Arial,sans-serif" font-size="15" font-weight="600" text-anchor="middle">Excluded</text>
+<rect x="616" y="399" width="120" height="66" rx="10" fill="#fff" stroke="#156b66" stroke-width="2"/>
+<text x="676" y="429" fill="#15374c" font-family="Arial,sans-serif" font-size="15" font-weight="600" text-anchor="middle">Hold and</text>
+<text x="676" y="447" fill="#15374c" font-family="Arial,sans-serif" font-size="15" font-weight="600" text-anchor="middle">verify visit</text>
+<circle cx="505" cy="432" r="14" fill="#fff" stroke="#146456" stroke-width="4"/>
+<text x="505" y="472" fill="#15374c" font-family="Arial,sans-serif" font-size="15" font-weight="600" text-anchor="middle">Review</text>
+<path d="M857 571l23 23-23 23-23-23Z" stroke="#9a5417" fill="#fff8dc" stroke-width="2"/><path d="M850 587l14 14m0 -14l-14 14" stroke="#9a5417" stroke-width="3"/>
+<text x="857" y="643" fill="#15374c" font-family="Arial,sans-serif" font-size="15" font-weight="600" text-anchor="middle">Day 7 or later?</text>
+<circle cx="685" cy="594" r="14" fill="#fff" stroke="#146456" stroke-width="4"/>
+<text x="685" y="634" fill="#15374c" font-family="Arial,sans-serif" font-size="15" font-weight="600" text-anchor="middle">Wait</text>
+<rect x="980" y="561" width="120" height="66" rx="10" fill="#fff" stroke="#156b66" stroke-width="2"/>
+<text x="1040" y="591" fill="#15374c" font-family="Arial,sans-serif" font-size="15" font-weight="600" text-anchor="middle">Rank oldest</text>
+<text x="1040" y="609" fill="#15374c" font-family="Arial,sans-serif" font-size="15" font-weight="600" text-anchor="middle">visit first</text>
+<circle cx="1180" cy="594" r="14" fill="#fff" stroke="#146456" stroke-width="4"/>
+<text x="1180" y="634" fill="#15374c" font-family="Arial,sans-serif" font-size="15" font-weight="600" text-anchor="middle">Follow up</text>
+<path d="M163 131L205 131" fill="none" stroke="#405567" stroke-width="2" marker-end="url(#a)"/>
+<path d="M325 131L377 131" fill="none" stroke="#405567" stroke-width="2" marker-end="url(#a)"/>
+<path d="M423 131L472 131" fill="none" stroke="#405567" stroke-width="2" marker-end="url(#a)"/>
+<text x="447" y="122" fill="#455364" font-family="Arial,sans-serif" font-size="14" font-weight="700" text-anchor="middle">Yes</text>
+<path d="M400 154L400 254" fill="none" stroke="#405567" stroke-width="2" marker-end="url(#a)"/>
+<text x="422" y="185" fill="#455364" font-family="Arial,sans-serif" font-size="14" font-weight="700" text-anchor="middle">No</text>
+<path d="M460 287L537 287" fill="none" stroke="#405567" stroke-width="2" marker-end="url(#a)"/>
+<path d="M592 131L653 131" fill="none" stroke="#405567" stroke-width="2" marker-end="url(#a)"/>
+<path d="M676 154L676 399" fill="none" stroke="#405567" stroke-width="2" marker-end="url(#a)"/>
+<text x="698" y="185" fill="#455364" font-family="Arial,sans-serif" font-size="14" font-weight="700" text-anchor="middle">No</text>
+<path d="M616 432L520 432" fill="none" stroke="#405567" stroke-width="2" marker-end="url(#a)"/>
+<path d="M699 131L834 131" fill="none" stroke="#405567" stroke-width="2" marker-end="url(#a)"/>
+<text x="766" y="122" fill="#455364" font-family="Arial,sans-serif" font-size="14" font-weight="700" text-anchor="middle">Yes</text>
+<path d="M880 131L1045 131" fill="none" stroke="#405567" stroke-width="2" marker-end="url(#a)"/>
+<text x="962" y="122" fill="#455364" font-family="Arial,sans-serif" font-size="14" font-weight="700" text-anchor="middle">Yes</text>
+<path d="M857 154L857 571" fill="none" stroke="#405567" stroke-width="2" marker-end="url(#a)"/>
+<text x="879" y="185" fill="#455364" font-family="Arial,sans-serif" font-size="14" font-weight="700" text-anchor="middle">No</text>
+<path d="M834 594L700 594" fill="none" stroke="#405567" stroke-width="2" marker-end="url(#a)"/>
+<text x="767" y="585" fill="#455364" font-family="Arial,sans-serif" font-size="14" font-weight="700" text-anchor="middle">No</text>
+<path d="M880 594L980 594" fill="none" stroke="#405567" stroke-width="2" marker-end="url(#a)"/>
+<text x="930" y="585" fill="#455364" font-family="Arial,sans-serif" font-size="14" font-weight="700" text-anchor="middle">Yes</text>
+<path d="M1100 594L1165 594" fill="none" stroke="#405567" stroke-width="2" marker-end="url(#a)"/>
+</svg>

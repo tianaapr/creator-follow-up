@@ -1,0 +1,63 @@
+Requirement,Jira key,Reference,Owner role,BPMN node,Acceptance criterion,Implementation,Test,Scenario,Technical result,Rehearsal,Change or defect,Operational approval
+BR01,COL-2,US01,Analyst,Match,One row per visit and quarantine V99,decisions / unmatched,T01,Count decisions and distinct IDs,PASS,U04,None,Pending
+BR01,COL-2,US01,Analyst,Match,One row per visit and quarantine V99,decisions / unmatched,T02,Find events with no visit,PASS,U04,None,Pending
+BR01,COL-2,US01,Analyst,Match,One row per visit and quarantine V99,decisions / unmatched,T03,Retain V02 without a post,PASS,U04,None,Pending
+BR02,COL-2,US01,Analyst,Latest,Keep the last eligible update by time then ID,ranked,T04,V04 two live updates count once,PASS,U01,None,Pending
+BR02,COL-2,US01,Analyst,Latest,Keep the last eligible update by time then ID,ranked,T05,V07 removed after publication,PASS,U01,None,Pending
+BR02,COL-2,US01,Analyst,Latest,Keep the last eligible update by time then ID,ranked,T06,V15 simultaneous event IDs 9 and 10,PASS,U01,None,Pending
+BR02,COL-2,US01,Analyst,Latest,Keep the last eligible update by time then ID,ranked,T07,V33 23:59 included and V12 next day excluded,PASS,U01,None,Pending
+BR02,COL-2,US01,Analyst,Latest,Keep the last eligible update by time then ID,ranked,T28,Exclude exact next midnight,PASS,U01,None,Pending
+BR03,COL-3,US02,Supervisor,Check,Hold doubtful visits even when live,Review,T08,V18 unconfirmed even though live,PASS,U02 U04,None,Pending
+BR03,COL-3,US02,Supervisor,Check,Hold doubtful visits even when live,Review,T09,V10 date missing,PASS,U02 U04,None,Pending
+BR03,COL-3,US02,Supervisor,Check,Hold doubtful visits even when live,Review,T10,V37 future visit in temporary test,PASS,U02 U04,None,Pending
+BR03,COL-3,US02,Supervisor,Check,Hold doubtful visits even when live,Review,T25,List all held visits,PASS,U02 U04,None,Pending
+BR04,COL-3,US02,Coordinator,Age,Follow up from day seven inclusive,decisions,T11,V01 age in days and action,PASS,U01,CR01,Pending
+BR04,COL-3,US02,Coordinator,Age,Follow up from day seven inclusive,decisions,T12,V02 age in days and action,PASS,U01,CR01,Pending
+BR04,COL-3,US02,Coordinator,Age,Follow up from day seven inclusive,decisions,T13,V03 age in days and action,PASS,U01,CR01,Pending
+BR04,COL-3,US02,Coordinator,Age,Follow up from day seven inclusive,decisions,T27,Live post wins on day seven,PASS,U01,CR01,Pending
+BR05,COL-4,US03,Supervisor,Queue,Rank by volume and work oldest first,brand_summary / work_queue,T14,Leading brand and backlog,PASS,U03,CR01,Pending
+BR05,COL-4,US03,Supervisor,Queue,Rank by volume and work oldest first,brand_summary / work_queue,T15,Oldest visit and stable order for ties,PASS,U03,CR01,Pending
+BR05,COL-4,US03,Supervisor,Queue,Rank by volume and work oldest first,brand_summary / work_queue,T16,Brand dense ranks,PASS,U03,CR01,Pending
+BR05,COL-4,US03,Supervisor,Queue,Rank by volume and work oldest first,brand_summary / work_queue,T26,Juniper still needs review,PASS,U03,CR01,Pending
+BR06,COL-4,US03,Analyst,Done,Count all visits in the completion denominator,brand_summary / measures,T17,Due / Complete / Wait / Review,PASS,U05,CR01,Pending
+BR06,COL-4,US03,Analyst,Done,Count all visits in the completion denominator,brand_summary / measures,T18,Completion including all review visits,PASS,U05,CR01,Pending
+BR06,COL-4,US03,Analyst,Done,Count all visits in the completion denominator,brand_summary / measures,T19,Zero due gives blank shares,PASS,U05,CR01,Pending
+BR07,COL-5,D01,Support,Open,Reject multiple dates and replay safely,snapshot,T20,Next day V01 / V12 / V29,PASS,U06,D01 fixed,Pending
+BR07,COL-5,D01,Support,Open,Reject multiple dates and replay safely,snapshot,T21,Rollback restores all rows,PASS,U06,D01 fixed,Pending
+BR07,COL-5,D01,Support,Open,Reject multiple dates and replay safely,snapshot,T22,Reject second reporting date,PASS,U06,D01 fixed,Pending
+BR07,COL-5,D01,Support,Open,Reject multiple dates and replay safely,snapshot,T23,Reject removal of the only date,PASS,U06,D01 fixed,Pending
+BR07,COL-5,D01,Support,Open,Reject multiple dates and replay safely,snapshot,T24,Reject impossible date,PASS,U06,D01 fixed,Pending
+BR08,COL-6,U05,Reporting,Open,Rebuild a separate dated local model,refresh.py / model.bim,R01,2026-12-10 totals,PASS,U05 U06,D02 mitigated,Pending
+BR08,COL-6,U05,Reporting,Open,Rebuild a separate dated local model,refresh.py / model.bim,R02,2026-12-10 Power BI rows vs SQLite export,PASS,U05 U06,D02 mitigated,Pending
+BR08,COL-6,U05,Reporting,Open,Rebuild a separate dated local model,refresh.py / model.bim,R03,2026-12-10 audit query constants,PASS,U05 U06,D02 mitigated,Pending
+BR08,COL-6,U05,Reporting,Open,Rebuild a separate dated local model,refresh.py / model.bim,R04,2026-12-10 nine visuals,PASS,U05 U06,D02 mitigated,Pending
+BR08,COL-6,U05,Reporting,Open,Rebuild a separate dated local model,refresh.py / model.bim,R05,2026-12-10 dated project,PASS,U05 U06,D02 mitigated,Pending
+BR08,COL-6,U05,Reporting,Open,Rebuild a separate dated local model,refresh.py / model.bim,R06,four baseline files,PASS,U05 U06,D02 mitigated,Pending
+BR08,COL-6,U05,Reporting,Open,Rebuild a separate dated local model,refresh.py / model.bim,R07,exact baseline table definitions,PASS,U05 U06,D02 mitigated,Pending
+BR08,COL-6,U05,Reporting,Open,Rebuild a separate dated local model,refresh.py / model.bim,R08,2026-12-11 totals,PASS,U05 U06,D02 mitigated,Pending
+BR08,COL-6,U05,Reporting,Open,Rebuild a separate dated local model,refresh.py / model.bim,R09,2026-12-11 Power BI rows vs SQLite export,PASS,U05 U06,D02 mitigated,Pending
+BR08,COL-6,U05,Reporting,Open,Rebuild a separate dated local model,refresh.py / model.bim,R10,2026-12-11 audit query constants,PASS,U05 U06,D02 mitigated,Pending
+BR08,COL-6,U05,Reporting,Open,Rebuild a separate dated local model,refresh.py / model.bim,R11,2026-12-11 nine visuals,PASS,U05 U06,D02 mitigated,Pending
+BR08,COL-6,U05,Reporting,Open,Rebuild a separate dated local model,refresh.py / model.bim,R12,2026-12-11 dated project,PASS,U05 U06,D02 mitigated,Pending
+BR08,COL-6,U05,Reporting,Open,Rebuild a separate dated local model,refresh.py / model.bim,R13,changed queue,PASS,U05 U06,D02 mitigated,Pending
+BR08,COL-6,U05,Reporting,Open,Rebuild a separate dated local model,refresh.py / model.bim,R14,existing run protected,PASS,U05 U06,D02 mitigated,Pending
+BR08,COL-6,U05,Reporting,Open,Rebuild a separate dated local model,refresh.py / model.bim,R15,source untouched,PASS,U05 U06,D02 mitigated,Pending
+BR08,COL-6,U05,Reporting,Open,Rebuild a separate dated local model,refresh.py / model.bim,R16,"auto rebuild after SQL edit, invalid input held, previous project preserved",PASS,U05 U06,D02 mitigated,Pending
+CR01,COL-7,CR01,Operations owner,Age,Only V01 and V29 move to Follow up,change/compare.sql,C01,Day seven matches every official visit,PASS,QA01,Policy pending,Pending
+CR01,COL-7,CR01,Operations owner,Age,Only V01 and V29 move to Follow up,change/compare.sql,C02,One decision per visit per option,PASS,QA01,Policy pending,Pending
+CR01,COL-7,CR01,Operations owner,Age,Only V01 and V29 move to Follow up,change/compare.sql,C03,"Due, complete, wait, review",PASS,QA01,Policy pending,Pending
+CR01,COL-7,CR01,Operations owner,Age,Only V01 and V29 move to Follow up,change/compare.sql,C04,Entire change set,PASS,QA01,Policy pending,Pending
+CR01,COL-7,CR01,Operations owner,Age,Only V01 and V29 move to Follow up,change/compare.sql,C05,Brand allocation by volume,PASS,QA01,Policy pending,Pending
+CR01,COL-7,CR01,Operations owner,Age,Only V01 and V29 move to Follow up,change/compare.sql,C06,Oldest first stays the same,PASS,QA01,Policy pending,Pending
+CR01,COL-7,CR01,Operations owner,Age,Only V01 and V29 move to Follow up,change/compare.sql,C07,Orphan remains outside the queue,PASS,QA01,Policy pending,Pending
+CR01,COL-7,CR01,Operations owner,Age,Only V01 and V29 move to Follow up,change/compare.sql,C08,Age 4 at thresholds 5 and 7,PASS,QA01,Policy pending,Pending
+CR01,COL-7,CR01,Operations owner,Age,Only V01 and V29 move to Follow up,change/compare.sql,C09,Age 5 at thresholds 5 and 7,PASS,QA01,Policy pending,Pending
+CR01,COL-7,CR01,Operations owner,Age,Only V01 and V29 move to Follow up,change/compare.sql,C10,Age 6 at thresholds 5 and 7,PASS,QA01,Policy pending,Pending
+CR01,COL-7,CR01,Operations owner,Age,Only V01 and V29 move to Follow up,change/compare.sql,C11,Age 7 at thresholds 5 and 7,PASS,QA01,Policy pending,Pending
+CR01,COL-7,CR01,Operations owner,Age,Only V01 and V29 move to Follow up,change/compare.sql,C12,Live day five,PASS,QA01,Policy pending,Pending
+CR01,COL-7,CR01,Operations owner,Age,Only V01 and V29 move to Follow up,change/compare.sql,C13,Unconfirmed overrides live,PASS,QA01,Policy pending,Pending
+CR01,COL-7,CR01,Operations owner,Age,Only V01 and V29 move to Follow up,change/compare.sql,C14,Removal at same time wins by ID,PASS,QA01,Policy pending,Pending
+CR01,COL-7,CR01,Operations owner,Age,Only V01 and V29 move to Follow up,change/compare.sql,C15,Next midnight excluded,PASS,QA01,Policy pending,Pending
+CR01,COL-7,CR01,Operations owner,Age,Only V01 and V29 move to Follow up,change/compare.sql,C16,Missing date,PASS,QA01,Policy pending,Pending
+CR01,COL-7,CR01,Operations owner,Age,Only V01 and V29 move to Follow up,change/compare.sql,C17,Future date,PASS,QA01,Policy pending,Pending
+CR01,COL-7,CR01,Operations owner,Age,Only V01 and V29 move to Follow up,change/compare.sql,C18,Restore all four official outputs,PASS,QA01,Policy pending,Pending
