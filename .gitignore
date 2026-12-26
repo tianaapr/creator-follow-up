@@ -10,3 +10,6 @@ support/workplace/device-check.txt
 support/workplace/access-check.txt
 support/workplace/local-summary.txt
 support/workplace/local-access.txt
+support/workplace/route-observed.txt
+support/workplace/route-result.txt
+support/workplace/vpn-result.txt
