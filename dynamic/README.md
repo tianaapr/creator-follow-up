@@ -24,3 +24,7 @@ From the repository root run `python -B dynamic/feed.py 2026-12-12` on Windows, 
 [SQLite](../report/creator.sql) ranks publication events by time and ID, quarantines unmatched records and writes one row per visit through [feed.py](feed.py). The script replaces the feed only after the extract is ready. Power Query imports the CSV and checks for duplicate IDs, mixed dates and invalid flags. DAX computes decisions and compares them with the SQL result. The seven cards, bar chart, slicer and detail table all use the same visit table.
 
 Run `python -B dynamic/test.py` to regenerate both feeds and a rollback, compare each decision, check visual references and reject an impossible date. This test does not run Power BI. The [fixed report](../report/README.md) is separate. Neither version connects to a production database or uses a cloud schedule.
+
+## Automated Windows check
+
+The [Windows job](../.github/workflows/lab.yml) runs both launchers and restores day 10. [PQTest](check-query.ps1) reads the M expression from the project. For this isolated test it packages the staged CSV as a connector resource and substitutes only the file reader. It checks the reporting date, row count and decision totals using the Microsoft Power Query engine. This check excludes Desktop file permissions, DAX execution and visual rendering.
